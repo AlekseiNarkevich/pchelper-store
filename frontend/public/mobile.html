@@ -71,6 +71,17 @@
       }
       .badge.is-on { display: inline-flex; }
 
+      .theme-toggle {
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: 10px; width: 42px; height: 38px; font-size: 16px;
+      }
+      .net-status {
+        display: none; padding: 8px 16px; text-align: center;
+        background: var(--accent); color: #111; font-size: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .net-status.is-on { display: block; }
+
       /* Общие блоки */
       .hero { padding: 18px 16px 4px; }
       .hero h1 { font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
@@ -438,6 +449,46 @@
         .error { background: #3a1b1b; border-color: #6b2b2b; }
         .toast { background: rgba(238, 243, 247, 0.94); color: #111; }
       }
+
+      :root[data-theme="dark"] {
+        --primary: #64b5f6;
+        --primary-dark: #1e88e5;
+        --primary-soft: #14324a;
+        --accent: #ffd54f;
+        --bg: #0f141a;
+        --surface: #171f28;
+        --border: #2a3542;
+        --text: #eef3f7;
+        --muted: #b9c4cf;
+        --faint: #93a1af;
+        --danger: #ff8a80;
+      }
+      :root[data-theme="dark"] .skeleton {
+        background: linear-gradient(90deg, #1d2630 25%, #26313d 37%, #1d2630 63%);
+      }
+      :root[data-theme="dark"] .qty button { background: #111820; }
+      :root[data-theme="dark"] .error { background: #3a1b1b; border-color: #6b2b2b; }
+      :root[data-theme="dark"] .toast { background: rgba(238, 243, 247, 0.94); color: #111; }
+
+      :root[data-theme="light"] {
+        --primary: #1976d2;
+        --primary-dark: #125aa0;
+        --primary-soft: #e3f2fd;
+        --accent: #fbc02d;
+        --bg: #f5f5f5;
+        --surface: #ffffff;
+        --border: #e8e8e8;
+        --text: #111111;
+        --muted: #555555;
+        --faint: #8a8a8a;
+        --danger: #c62828;
+      }
+      :root[data-theme="light"] .skeleton {
+        background: linear-gradient(90deg, #eef1f4 25%, #f7f8fa 37%, #eef1f4 63%);
+      }
+      :root[data-theme="light"] .qty button { background: #fafafa; }
+      :root[data-theme="light"] .error { background: #fdecea; border-color: #f5c6c2; }
+      :root[data-theme="light"] .toast { background: rgba(17, 17, 17, 0.92); color: #fff; }
     </style>
   </head>
   <body>
@@ -455,10 +506,12 @@
           <div class="brand-tag">Просто и ясно</div>
         </div>
       </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" type="button">🌙</button>
       <button class="top-cart" id="top-cart" aria-label="Открыть корзину" type="button">
         🛒<span class="badge" id="top-badge">0</span>
       </button>
     </header>
+    <div class="net-status" id="net-status" role="status" aria-live="polite">Нет сети — показаны сохранённые данные</div>
 
     <main id="main">
       <!-- Главная -->
@@ -634,6 +687,42 @@ npx @modelcontextprotocol/inspector</pre>
       };
 
       const el = (id) => document.getElementById(id);
+
+      /* Тема оформления: ручной выбор важнее системного. */
+      const THEME_KEY = 'pchelper-theme';
+      const themeBtn = el('theme-toggle');
+      const netStatus = el('net-status');
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        themeBtn.textContent = theme === 'dark' ? '☀' : '🌙';
+        themeBtn.setAttribute(
+          'aria-label',
+          theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему',
+        );
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      applyTheme(
+        savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light',
+      );
+
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      function syncNetStatus() {
+        netStatus.classList.toggle('is-on', !navigator.onLine);
+      }
+      window.addEventListener('online', syncNetStatus);
+      window.addEventListener('offline', syncNetStatus);
+      syncNetStatus();
       const money = (value) =>
         new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(Number(value || 0)) + ' BYN';
       const esc = (value) =>
@@ -680,6 +769,19 @@ npx @modelcontextprotocol/inspector</pre>
           { id: 'demo-build-2', name: 'Игровой ПК 1', task: 'Игры 1080p', price: 3307, componentCount: 8, imageUrl: 'demo-product.svg', components: [{ name: 'Intel Core i5-12400F' }, { name: 'Radeon RX 7700 XT' }, { name: 'Kingston Fury 16 ГБ' }] },
         ],
       };
+
+      const DEMO_IMAGES = {
+        'demo-cpu-1': 'images/demo/cpu-ryzen.webp',
+        'demo-cpu-2': 'images/demo/cpu-intel.webp',
+        'demo-gpu-1': 'images/demo/gpu-radeon.webp',
+        'demo-ram-1': 'images/demo/ram-ddr5.webp',
+        'demo-psu-1': 'images/demo/psu-750.webp',
+        'demo-ssd-1': 'images/demo/ssd-kingston.webp',
+        'demo-build-1': 'images/demo/case-rgb.webp',
+        'demo-build-2': 'images/demo/gpu-rtx.webp',
+      };
+      DEMO.products.forEach((p) => { p.imageUrl = DEMO_IMAGES[p.id] || p.imageUrl; });
+      DEMO.prebuilt.forEach((p) => { p.imageUrl = DEMO_IMAGES[p.id] || p.imageUrl; });
 
       function demoApi(path) {
         const [route, queryString] = path.split('?');
