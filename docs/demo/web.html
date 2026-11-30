@@ -165,6 +165,41 @@
       font: 12px/1.6 Consolas, monospace; overflow-x: auto; white-space: pre;
     }
 
+    .ai-picker {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .ai-picker h3 { font-size: 18px; }
+    .ai-picker .field { margin-bottom: 4px; }
+    .ai-picker select {
+      height: 44px; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0 12px; background: var(--surface); color: var(--text);
+    }
+    .ai-result { min-height: 130px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .ai-skeleton {
+      height: 14px; border-radius: 6px; margin: 9px 0;
+      background: linear-gradient(90deg, #eef1f4 25%, #f7f8fa 37%, #eef1f4 63%);
+      animation: ai-pulse 1.2s infinite;
+    }
+    .ai-skeleton.short { width: 62%; }
+    @keyframes ai-pulse { 50% { opacity: .45; } }
+    .ai-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .ai-list li {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-size: 13px; border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+    }
+    .ai-total { font-size: 15px; margin-bottom: 8px; }
+    .ai-note { color: var(--faint); font-size: 11px; margin-top: 10px; line-height: 1.4; }
+    .ai-error {
+      background: #fdecea; color: #7a1c1c; border: 1px solid #f5c6c2;
+      border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.5;
+    }
+    .ai-error .btn { margin-top: 10px; }
+    @media (prefers-reduced-motion: reduce) { .ai-skeleton { animation: none; } }
+    @media (prefers-color-scheme: dark) {
+      .ai-error { background: #3a1b1b; color: #ffd6d6; border-color: #6b2b2b; }
+    }
+
     /* Корзина */
     .drawer-overlay {
       position: fixed; inset: 0; z-index: 40; background: rgba(15,23,42,.45);
@@ -330,8 +365,20 @@
               <li>Напишите агенту: «Собери игровой ПК до 4000 BYN».</li>
             </ol>
           </div>
-          <pre class="mcp-code">python server.py --http --port 8080
-npx @modelcontextprotocol/inspector</pre>
+          <form class="ai-picker" id="ai-form">
+            <h3>Подбор по бюджету</h3>
+            <p class="muted small">Демо ИИ-подбора: выберите бюджет и задачу.</p>
+            <label class="field"><span>Бюджет, BYN</span><input id="ai-budget" type="number" min="1000" step="100" value="4000" required /></label>
+            <label class="field"><span>Задача</span>
+              <select id="ai-task">
+                <option value="office">Учёба и офис</option>
+                <option value="gaming" selected>Игры 1080p</option>
+                <option value="work">Работа с графикой</option>
+              </select>
+            </label>
+            <button class="btn" type="submit">Подобрать сборку</button>
+            <div class="ai-result" id="ai-result" aria-live="polite"><span class="muted small">Результат появится здесь.</span></div>
+          </form>
         </div>
       </section>
     </div>
@@ -403,6 +450,22 @@ npx @modelcontextprotocol/inspector</pre>
       { id: 'cool-1', name: 'ID-Cooling SE-214-XT', cat: 'cooling', price: 43, vendor: 'ID-Cooling', desc: 'Башенный кулер, 4 тепловые трубки.' },
     ];
 
+    const PRODUCT_IMAGES = {
+      'cpu-1': 'images/demo/cpu-ryzen.webp',
+      'cpu-2': 'images/demo/cpu-intel.webp',
+      'gpu-1': 'images/demo/gpu-radeon.webp',
+      'gpu-2': 'images/demo/gpu-rtx.webp',
+      'ram-1': 'images/demo/ram-ddr5.webp',
+      'ram-2': 'images/demo/ram-ddr5.webp',
+      'psu-1': 'images/demo/psu-750.webp',
+      'psu-2': 'images/demo/psu-650.webp',
+      'ssd-1': 'images/demo/ssd-kingston.webp',
+      'mb-1': 'images/demo/mb-b650.webp',
+      'case-1': 'images/demo/case-rgb.webp',
+      'cool-1': 'images/demo/cooler.webp',
+    };
+    PRODUCTS.forEach((p) => { p.img = PRODUCT_IMAGES[p.id] || 'demo-product.svg'; });
+
     const BUILDS = [
       { id: 'b1', name: 'Офисный ПК 2', task: 'Офис, учёба, веб-серфинг', price: 2122 },
       { id: 'b2', name: 'Игровой ПК 1', task: 'Игры 1080p', price: 3307 },
@@ -473,7 +536,7 @@ npx @modelcontextprotocol/inspector</pre>
       $('product-grid').innerHTML = items.length ? items.map((p) => `
         <article class="product-card">
           <button class="product-photo" data-open="${p.id}" type="button" aria-label="Открыть ${p.name}">
-            <img src="demo-product.svg" alt="${p.name}" loading="lazy" width="120" height="90" />
+            <img src="${p.img || 'demo-product.svg'}" alt="${p.name}" loading="lazy" width="120" height="90" />
           </button>
           <div class="product-body">
             <button class="product-name" data-open="${p.id}" type="button" style="border:0;background:none;text-align:left;padding:0;color:inherit">${p.name}</button>
@@ -491,7 +554,7 @@ npx @modelcontextprotocol/inspector</pre>
       $('cart-total').textContent = money(total);
       $('cart-body').innerHTML = state.cart.length ? state.cart.map((item) => `
         <div class="cart-row">
-          <div class="cart-thumb"><img src="demo-product.svg" alt="" width="56" height="42" /></div>
+          <div class="cart-thumb"><img src="${item.img || 'demo-product.svg'}" alt="" width="56" height="42" /></div>
           <div><div class="cart-name">${item.name}</div><div class="cart-price">${money(item.price)} за штуку</div>
             <div class="qty"><button data-qty="${item.id}" data-delta="-1" aria-label="Уменьшить количество" type="button">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1" aria-label="Увеличить количество" type="button">+</button></div>
           </div>
@@ -515,7 +578,7 @@ npx @modelcontextprotocol/inspector</pre>
       if (!p) return;
       $('product-modal-title').textContent = p.name;
       $('product-modal-body').innerHTML = `
-        <div class="product-photo" style="height:190px"><img src="demo-product.svg" alt="${p.name}" width="180" height="135"></div>
+        <div class="product-photo" style="height:190px"><img src="${p.img || 'demo-product.svg'}" alt="${p.name}" width="180" height="135"></div>
         <p class="muted small">${categoryName(p.cat)} · ${p.vendor}</p>
         <h2 id="product-modal-title">${p.name}</h2>
         <div class="price" style="margin:8px 0">${money(p.price)}</div>
@@ -585,6 +648,64 @@ npx @modelcontextprotocol/inspector</pre>
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') { closeCart(); closeLogin(); $('product-modal').classList.remove('is-on'); }
+    });
+
+
+    function cheapest(cat) {
+      return PRODUCTS.filter((p) => p.cat === cat).sort((a, b) => a.price - b.price)[0] || null;
+    }
+
+    function buildByBudget(budget, task) {
+      const cats = ['cpu', 'motherboard', 'ram', 'psu', 'storage', 'case', 'cooling'];
+      let parts = cats.map(cheapest).filter(Boolean);
+      if (task === 'gaming') {
+        const gpu = cheapest('gpu');
+        if (gpu) parts.push(gpu);
+      }
+      let total = parts.reduce((sum, p) => sum + p.price, 0);
+      if (total > budget && task === 'gaming') {
+        parts = parts.filter((p) => p.cat !== 'gpu');
+        total = parts.reduce((sum, p) => sum + p.price, 0);
+      }
+      return { parts, total };
+    }
+
+    function aiSkeleton() {
+      return '<div class="ai-skeleton"></div><div class="ai-skeleton"></div><div class="ai-skeleton short"></div>';
+    }
+
+    function renderAiError(message) {
+      const box = $('ai-result');
+      box.removeAttribute('aria-busy');
+      box.innerHTML = `<div class="ai-error" role="alert"><b>Не удалось подобрать сборку.</b><br>${message}<div><button class="btn btn-secondary btn-sm" id="ai-retry" type="button">Повторить</button></div></div>`;
+      $('ai-retry').addEventListener('click', runAiPick);
+    }
+
+    async function runAiPick() {
+      const budget = Number($('ai-budget').value) || 0;
+      const task = $('ai-task').value;
+      const box = $('ai-result');
+      box.setAttribute('aria-busy', 'true');
+      box.innerHTML = aiSkeleton();
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      if (budget < 1800) {
+        renderAiError(`Бюджета ${money(budget)} мало для совместимой сборки. Увеличьте сумму или упростите задачу.`);
+        return;
+      }
+      const { parts, total } = buildByBudget(budget, task);
+      if (!parts.length || total > budget) {
+        renderAiError(`В бюджет ${money(budget)} не удалось уложиться.`);
+        return;
+      }
+      box.removeAttribute('aria-busy');
+      box.innerHTML = `<div class="ai-total">Итого: <b>${money(total)}</b></div>
+        <ul class="ai-list">${parts.map((p) => `<li><span>${p.name}</span><b>${money(p.price)}</b></li>`).join('')}</ul>
+        <div class="ai-note">Демо-подбор по бюджету; в полном приложении состав проверяет MCP-сервер.</div>`;
+    }
+
+    $('ai-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      runAiPick();
     });
 
     renderCategories(); renderProducts(); renderCart(); renderBadge(); renderLogin();
