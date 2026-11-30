@@ -168,7 +168,7 @@ services:
   # -------------------------------------------------------------------
   mcp:
     build:
-      context: ../mcp
+      context: ./mcp
       dockerfile: Dockerfile
     image: pchelper/mcp:1.0.0
     container_name: pchelper-mcp

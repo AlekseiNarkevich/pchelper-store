@@ -65,7 +65,7 @@ RUN pip install --no-cache-dir --only-binary :all: \
 # Файлы перечислены явно, а не копируются рекурсивно: так в образ
 # не могут случайно попасть артефакты локальной разработки.
 COPY audit.py db.py healthcheck.py \
-     schema.sql seed.sql server.py services.py ./
+     schema.sql seed.sql server.py services.py supabase_sync.py ./
 
 USER mcp
 
