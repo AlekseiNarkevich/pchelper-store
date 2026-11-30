@@ -17,7 +17,7 @@
 | API | REST API `/api/v1`, OpenAPI 3.0.3 | [API-проекта](API-проекта) |
 | MCP | 13 инструментов, 9 ресурсов, 5 промптов | [MCP-сервер](MCP-сервер) |
 | Инфраструктура | Docker Compose, CI/CD, деплой | [Инфраструктура и CI/CD](Инфраструктура-и-CI-CD) |
-| Тестирование | 42 автотеста: 31 UI + 11 API, Page Object Model, HTML-отчёт | [Отчёт ЛР9](../docs/lr9/Отчет_лр9.pdf) |
+| Тестирование | 42 автотеста: 31 UI + 11 API, Page Object Model, HTML-отчёт | [Отчёт ЛР9](https://github.com/AlekseiNarkevich/pchelper-store/blob/pchmi/lr9-final/docs/lr9/Отчет_лр9.pdf) |
 
 ## Демо
 
@@ -31,7 +31,7 @@
 
 Демо-пользователь: `demo@pchelper.by` / `demo1234`.
 
-Инструкция по запуску на ноутбуке: [`docs/RUN.md`](../docs/RUN.md).
+Инструкция по запуску на ноутбуке: [`docs/RUN.md`](https://github.com/AlekseiNarkevich/pchelper-store/blob/pchmi/lr9-final/docs/RUN.md).
 Быстрый запуск в Windows: `start-pchmi.bat` в корне репозитория.
 
 ## Команда
@@ -48,8 +48,8 @@
 |---------|-------|
 | Репозиторий | <https://github.com/AlekseiNarkevich/pchelper-store> |
 | Документация | <https://alekseinarkevich.github.io/pchelper-store/> |
-| Отчёт ЛР9 | [`docs/lr9/Отчет_лр9.pdf`](../docs/lr9/Отчет_лр9.pdf) |
-| Презентация | [`docs/lr9/Презентация_ЛР9.pdf`](../docs/lr9/Презентация_ЛР9.pdf) |
+| Отчёт ЛР9 | [`docs/lr9/Отчет_лр9.pdf`](https://github.com/AlekseiNarkevich/pchelper-store/blob/pchmi/lr9-final/docs/lr9/Отчет_лр9.pdf) |
+| Презентация | [`docs/lr9/Презентация_ЛР9.pdf`](https://github.com/AlekseiNarkevich/pchelper-store/blob/pchmi/lr9-final/docs/lr9/Презентация_ЛР9.pdf) |
 
 ---
 
