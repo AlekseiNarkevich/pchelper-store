@@ -30,9 +30,9 @@ name: PCHelper CI/CD
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, 'pchmi/lr9-final']
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, 'pchmi/lr9-final']
   workflow_dispatch:
 
 # На уровне workflow остаются только права на чтение.
