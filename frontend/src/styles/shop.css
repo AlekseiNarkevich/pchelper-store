@@ -685,7 +685,9 @@ select {
   border-radius: 10px;
   background: #0f1720;
   color: #e8f1f8;
-  font: 13px/1.5 Consolas, monospace;
+  font:
+    13px/1.5 Consolas,
+    monospace;
 }
 
 .mcp-panel :focus-visible {

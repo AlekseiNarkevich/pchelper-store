@@ -71,7 +71,13 @@ export default function Header() {
           <span className="brand-mark">
             <picture>
               <source srcSet="/logo-icon.webp" type="image/webp" />
-              <img alt="" aria-hidden="true" width="38" height="38" src="/logo-icon.jpg" />
+              <img
+                alt=""
+                aria-hidden="true"
+                width="38"
+                height="38"
+                src="/logo-icon.jpg"
+              />
             </picture>
           </span>
           <span>
