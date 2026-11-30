@@ -33,9 +33,8 @@ echo [3/3] Запускаю MCP-сервер...
 docker compose --profile mcp up -d mcp
 
 echo.
-echo Ждём готовности сервисов...
-timeout /t 12 /nobreak >nul
-docker compose ps
+echo Ожидаю готовности веб-приложения (до 3 минут)...
+call :wait_web
 
 echo.
 echo ============================================
@@ -46,7 +45,19 @@ echo   http://localhost:8080/web-demo.html - веб-демо
 echo   http://localhost:3001/api/v1/health - API
 echo   http://localhost:8081/mcp        - MCP
 echo ============================================
+docker compose ps
 start "" "http://localhost:8080"
 start "" "http://localhost:8080/mobile.html"
 start "" "http://localhost:8080/web-demo.html"
 pause
+exit /b 0
+
+:wait_web
+for /l %%i in (1,1,90) do (
+  curl -fsS http://localhost:8080/ >nul 2>nul
+  if not errorlevel 1 exit /b 0
+  timeout /t 2 /nobreak >nul
+)
+echo [ПРЕДУПРЕЖДЕНИЕ] Веб-приложение ещё не ответило.
+echo Проверьте: docker compose ps и docker compose logs web
+exit /b 0
