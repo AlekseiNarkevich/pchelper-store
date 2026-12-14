@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#1976D2" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="manifest" href="/manifest-mobile.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="manifest" href="manifest-mobile.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="PCHelper" />
@@ -331,7 +331,7 @@
       .buy .btn { width: 100%; }
       nav.tabs {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; height: 60px;
-        display: grid; grid-template-columns: repeat(4, 1fr);
+        display: grid; grid-template-columns: repeat(5, 1fr);
         background: var(--surface); border-top: 1px solid var(--border);
       }
       .tab {
@@ -489,6 +489,38 @@
       :root[data-theme="light"] .qty button { background: #fafafa; }
       :root[data-theme="light"] .error { background: #fdecea; border-color: #f5c6c2; }
       :root[data-theme="light"] .toast { background: rgba(17, 17, 17, 0.92); color: #fff; }
+      /* Новые разделы мобильного прототипа */
+      .more-grid { display: grid; gap: 10px; padding: 12px 0; }
+      .more-card {
+        display: flex; align-items: center; gap: 12px; padding: 14px;
+        border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+        text-align: left; width: 100%;
+      }
+      .more-card b { display: block; font-size: 15px; }
+      .more-card span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .more-ico {
+        width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+        background: var(--primary-soft); display: grid; place-items: center; font-size: 20px;
+      }
+      .build-form { display: grid; gap: 10px; padding: 12px 0; }
+      .build-form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+      .build-form select {
+        width: 100%; padding: 12px; border: 1px solid var(--border);
+        border-radius: 12px; background: var(--surface); color: var(--text);
+      }
+      .card-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--surface); }
+      .mobile-checks { padding: 12px; border-radius: 12px; background: var(--primary-soft); font-size: 14px; }
+      .mobile-checks.bad { background: #fff1f0; color: #7f1d1d; }
+      .mobile-checks ul { margin: 6px 0 0 18px; }
+      .mobile-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 16px; }
+      .mobile-total b { font-size: 22px; color: var(--primary); }
+      .psu-output { padding: 14px; border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; background: var(--surface); }
+      .psu-output .big { display: block; font-size: 28px; font-weight: 700; color: var(--primary); margin: 4px 0; }
+      .mobile-order { padding: 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--surface); }
+      .mobile-order .row { display: flex; justify-content: space-between; gap: 10px; }
+      .profile-card { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+      .profile-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+      .profile-row:last-child { border-bottom: 0; }
     </style>
   </head>
   <body>
@@ -634,6 +666,73 @@ npx @modelcontextprotocol/inspector</pre>
       <section class="screen" id="screen-detail">
         <div class="detail" id="detail"></div>
       </section>
+
+      <!-- Ещё -->
+      <section class="screen" id="screen-more">
+        <div class="page-head">
+          <h1>Ещё</h1>
+          <p>Разделы, которые раньше были только в веб-версии.</p>
+        </div>
+        <div class="more-grid">
+          <button class="more-card" data-go="builder" type="button">
+            <span class="more-ico">🧩</span><span><b>Конфигуратор</b><span>Собрать ПК и проверить совместимость</span></span>
+          </button>
+          <button class="more-card" data-go="psu" type="button">
+            <span class="more-ico">⚡</span><span><b>Калькулятор БП</b><span>Подобрать мощность блока питания</span></span>
+          </button>
+          <button class="more-card" data-go="orders" type="button">
+            <span class="more-ico">📦</span><span><b>Заказы</b><span>История демо-заказов</span></span>
+          </button>
+          <button class="more-card" data-go="profile" type="button">
+            <span class="more-ico">👤</span><span><b>Профиль</b><span>Демо-покупатель и выход</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Конфигуратор -->
+      <section class="screen" id="screen-builder">
+        <div class="page-head">
+          <h1>Конфигуратор</h1>
+          <p>Выберите детали — прототип проверит сокет, память и мощность БП.</p>
+        </div>
+        <div class="build-form" id="mobile-builder-form"></div>
+        <div class="list" id="mobile-build-list"></div>
+        <div class="mobile-checks" id="mobile-build-checks"></div>
+        <div class="mobile-total"><span>Итого</span><b id="mobile-build-total">0 BYN</b></div>
+        <button class="btn" id="mobile-build-add" type="button" style="width:100%">Добавить сборку в корзину</button>
+      </section>
+
+      <!-- Калькулятор БП -->
+      <section class="screen" id="screen-psu">
+        <div class="page-head">
+          <h1>Калькулятор БП</h1>
+          <p>Оценка: (TDP процессора + TDP видеокарты) × 1,25.</p>
+        </div>
+        <div class="build-form">
+          <label>Процессор<select id="mobile-psu-cpu"></select></label>
+          <label>Видеокарта<select id="mobile-psu-gpu"></select></label>
+        </div>
+        <button class="btn" id="mobile-psu-calc" type="button" style="width:100%">Рассчитать</button>
+        <div class="psu-output" id="mobile-psu-result">Выберите детали и нажмите «Рассчитать».</div>
+      </section>
+
+      <!-- Заказы -->
+      <section class="screen" id="screen-orders">
+        <div class="page-head">
+          <h1>Заказы</h1>
+          <p>Демо-заказы хранятся на устройстве.</p>
+        </div>
+        <div id="mobile-orders"></div>
+      </section>
+
+      <!-- Профиль -->
+      <section class="screen" id="screen-profile">
+        <div class="page-head">
+          <h1>Профиль</h1>
+          <p>Демонстрационный покупатель.</p>
+        </div>
+        <div id="mobile-profile"></div>
+      </section>
     </main>
 
     <div class="buy" id="buy">
@@ -655,11 +754,24 @@ npx @modelcontextprotocol/inspector</pre>
       <button class="tab" data-screen="cart" type="button">
         <span class="ico">🛒</span>Корзина<span class="badge" id="tab-badge">0</span>
       </button>
+      <button class="tab" data-screen="more" type="button">
+        <span class="ico">⋯</span>Ещё
+      </button>
     </nav>
 
     <script>
       const API = '/api/v1';
       const CART_KEY = 'pchelper-cart';
+
+      // Если картинка не загрузилась (нет файла или API вернул чужой путь),
+      // показываем локальную заглушку вместо «битой» иконки.
+      document.addEventListener('error', (event) => {
+        const img = event.target;
+        if (img && img.tagName === 'IMG' && !img.dataset.fallback) {
+          img.dataset.fallback = '1';
+          img.src = 'demo-product.svg';
+        }
+      }, true);
 
       const state = {
         categories: [],
@@ -757,12 +869,19 @@ npx @modelcontextprotocol/inspector</pre>
           { id: 'cooling', name: 'Системы охлаждения', description: 'Кулеры и СЖО', count: 8 },
         ],
         products: [
-          { id: 'demo-cpu-1', name: 'AMD Ryzen 5 5600', categoryId: 'cpu', categoryName: 'Процессоры', vendor: 'AMD', price: 368, stock: 4, imageUrl: 'demo-product.svg', description: '6 ядер, 12 потоков, сокет AM4.', specs: [{ label: 'Сокет', value: 'AM4' }, { label: 'TDP', value: '65 Вт' }] },
-          { id: 'demo-cpu-2', name: 'Intel Core i5-12400F', categoryId: 'cpu', categoryName: 'Процессоры', vendor: 'Intel', price: 405, stock: 6, imageUrl: 'demo-product.svg', description: '6 ядер, 12 потоков, сокет LGA1700.', specs: [{ label: 'Сокет', value: 'LGA1700' }, { label: 'TDP', value: '65 Вт' }] },
-          { id: 'demo-gpu-1', name: 'Radeon RX 7700 XT', categoryId: 'gpu', categoryName: 'Видеокарты', vendor: 'AMD', price: 1320, stock: 2, imageUrl: 'demo-product.svg', description: 'Игровая видеокарта 12 ГБ GDDR6.', specs: [{ label: 'Память', value: '12 ГБ' }, { label: 'TDP', value: '245 Вт' }] },
-          { id: 'demo-ram-1', name: 'Kingston Fury 16 ГБ', categoryId: 'ram', categoryName: 'Оперативная память', vendor: 'Kingston', price: 154, stock: 12, imageUrl: 'demo-product.svg', description: 'Комплект DDR5 2×8 ГБ, 5600 МГц.', specs: [{ label: 'Тип', value: 'DDR5' }, { label: 'Частота', value: '5600 МГц' }] },
-          { id: 'demo-psu-1', name: 'Cougar GEX 750', categoryId: 'psu', categoryName: 'Блоки питания', vendor: 'Cougar', price: 289, stock: 5, imageUrl: 'demo-product.svg', description: '750 Вт, 80 Plus Gold, модульный.', specs: [{ label: 'Мощность', value: '750 Вт' }, { label: 'Сертификат', value: '80+ Gold' }] },
+          { id: 'demo-cpu-1', name: 'AMD Ryzen 5 5600', categoryId: 'cpu', categoryName: 'Процессоры', vendor: 'AMD', price: 368, stock: 4, imageUrl: 'demo-product.svg', description: '6 ядер, 12 потоков, сокет AM4.', socket: 'AM4', mem: 'DDR4', tdp: 65, specs: [{ label: 'Сокет', value: 'AM4' }, { label: 'TDP', value: '65 Вт' }] },
+          { id: 'demo-cpu-2', name: 'Intel Core i5-12400F', categoryId: 'cpu', categoryName: 'Процессоры', vendor: 'Intel', price: 405, stock: 6, imageUrl: 'demo-product.svg', description: '6 ядер, 12 потоков, сокет LGA1700.', socket: 'LGA1700', mem: 'DDR4/DDR5', tdp: 65, specs: [{ label: 'Сокет', value: 'LGA1700' }, { label: 'TDP', value: '65 Вт' }] },
+          { id: 'demo-gpu-1', name: 'Radeon RX 7700 XT', categoryId: 'gpu', categoryName: 'Видеокарты', vendor: 'AMD', price: 1320, stock: 2, imageUrl: 'demo-product.svg', description: 'Игровая видеокарта 12 ГБ GDDR6.', tdp: 245, specs: [{ label: 'Память', value: '12 ГБ' }, { label: 'TDP', value: '245 Вт' }] },
+          { id: 'demo-gpu-2', name: 'GeForce RTX 4060', categoryId: 'gpu', categoryName: 'Видеокарты', vendor: 'NVIDIA', price: 1150, stock: 3, imageUrl: 'demo-product.svg', description: '8 ГБ GDDR6, DLSS 3.', tdp: 115, specs: [{ label: 'Память', value: '8 ГБ' }, { label: 'TDP', value: '115 Вт' }] },
+          { id: 'demo-ram-1', name: 'Kingston Fury 16 ГБ', categoryId: 'ram', categoryName: 'Оперативная память', vendor: 'Kingston', price: 154, stock: 12, imageUrl: 'demo-product.svg', description: 'Комплект DDR5 2×8 ГБ, 5600 МГц.', mem: 'DDR5', specs: [{ label: 'Тип', value: 'DDR5' }, { label: 'Частота', value: '5600 МГц' }] },
+          { id: 'demo-ram-2', name: 'Kingston Fury 16 ГБ DDR4', categoryId: 'ram', categoryName: 'Оперативная память', vendor: 'Kingston', price: 129, stock: 9, imageUrl: 'demo-product.svg', description: 'Комплект DDR4 2×8 ГБ, 3200 МГц.', mem: 'DDR4', specs: [{ label: 'Тип', value: 'DDR4' }, { label: 'Частота', value: '3200 МГц' }] },
+          { id: 'demo-psu-1', name: 'Cougar GEX 750', categoryId: 'psu', categoryName: 'Блоки питания', vendor: 'Cougar', price: 289, stock: 5, imageUrl: 'demo-product.svg', description: '750 Вт, 80 Plus Gold, модульный.', watts: 750, specs: [{ label: 'Мощность', value: '750 Вт' }, { label: 'Сертификат', value: '80+ Gold' }] },
+          { id: 'demo-psu-2', name: 'be quiet! System Power 10', categoryId: 'psu', categoryName: 'Блоки питания', vendor: 'be quiet!', price: 219, stock: 4, imageUrl: 'demo-product.svg', description: '650 Вт, 80 Plus Bronze.', watts: 650, specs: [{ label: 'Мощность', value: '650 Вт' }, { label: 'Сертификат', value: '80+ Bronze' }] },
           { id: 'demo-ssd-1', name: 'Kingston NV3 1 ТБ', categoryId: 'storage', categoryName: 'Накопители', vendor: 'Kingston', price: 229, stock: 8, imageUrl: 'demo-product.svg', description: 'NVMe SSD, PCIe 4.0.', specs: [{ label: 'Объём', value: '1 ТБ' }, { label: 'Интерфейс', value: 'PCIe 4.0' }] },
+          { id: 'demo-mb-1', name: 'ASRock B650M-HDV', categoryId: 'motherboard', categoryName: 'Материнские платы', vendor: 'ASRock', price: 399, stock: 5, imageUrl: 'demo-product.svg', description: 'AM5, DDR5, mATX.', socket: 'AM5', mem: 'DDR5', form: 'mATX', specs: [{ label: 'Сокет', value: 'AM5' }, { label: 'Память', value: 'DDR5' }] },
+          { id: 'demo-mb-2', name: 'ASRock B760M-HDV', categoryId: 'motherboard', categoryName: 'Материнские платы', vendor: 'ASRock', price: 349, stock: 6, imageUrl: 'demo-product.svg', description: 'LGA1700, DDR4, mATX.', socket: 'LGA1700', mem: 'DDR4', form: 'mATX', specs: [{ label: 'Сокет', value: 'LGA1700' }, { label: 'Память', value: 'DDR4' }] },
+          { id: 'demo-case-1', name: 'Zalman i3 Neo', categoryId: 'case', categoryName: 'Корпуса', vendor: 'Zalman', price: 149, stock: 7, imageUrl: 'demo-product.svg', description: 'ATX, 4 вентилятора, стекло.', form: 'ATX', specs: [{ label: 'Форм-фактор', value: 'ATX' }] },
+          { id: 'demo-cool-1', name: 'ID-Cooling SE-214-XT', categoryId: 'cooling', categoryName: 'Системы охлаждения', vendor: 'ID-Cooling', price: 43, stock: 10, imageUrl: 'demo-product.svg', description: 'Башенный кулер, 4 тепловые трубки.', tdp: 180, specs: [{ label: 'TDP', value: '180 Вт' }] },
         ],
         prebuilt: [
           { id: 'demo-build-1', name: 'Офисный ПК 2', task: 'Офис, учёба, веб-серфинг', price: 2122, componentCount: 8, imageUrl: 'demo-product.svg', components: [{ name: 'Intel Core i3-12100' }, { name: 'ASRock B760 Pro RS/D4' }, { name: 'Kingston Fury 16 ГБ' }] },
@@ -774,9 +893,16 @@ npx @modelcontextprotocol/inspector</pre>
         'demo-cpu-1': 'images/demo/cpu-ryzen.webp',
         'demo-cpu-2': 'images/demo/cpu-intel.webp',
         'demo-gpu-1': 'images/demo/gpu-radeon.webp',
+        'demo-gpu-2': 'images/demo/gpu-rtx.webp',
         'demo-ram-1': 'images/demo/ram-ddr5.webp',
+        'demo-ram-2': 'images/demo/ram-ddr4.webp',
         'demo-psu-1': 'images/demo/psu-750.webp',
+        'demo-psu-2': 'images/demo/psu-650.webp',
         'demo-ssd-1': 'images/demo/ssd-kingston.webp',
+        'demo-mb-1': 'images/demo/mb-b650.webp',
+        'demo-mb-2': 'images/demo/mb-b650.webp',
+        'demo-case-1': 'images/demo/case-rgb.webp',
+        'demo-cool-1': 'images/demo/cooler.webp',
         'demo-build-1': 'images/demo/case-rgb.webp',
         'demo-build-2': 'images/demo/gpu-rtx.webp',
       };
@@ -818,18 +944,28 @@ npx @modelcontextprotocol/inspector</pre>
         // При открытии с диска backend недоступен — работаем на демо-данных.
         if (location.protocol === 'file:') return demoApi(path);
 
-        const response = await fetch(API + path, { headers: { Accept: 'application/json' } });
-        if (!response.ok) {
-          let message = 'Ошибка ' + response.status;
-          try {
-            const data = await response.json();
-            message = (data.error && data.error.message) || message;
-          } catch {
-            /* тело ответа может быть пустым */
+        try {
+          const response = await fetch(API + path, { headers: { Accept: 'application/json' } });
+          if (!response.ok) {
+            let message = 'Ошибка ' + response.status;
+            try {
+              const data = await response.json();
+              message = (data.error && data.error.message) || message;
+            } catch {
+              /* тело ответа может быть пустым */
+            }
+            throw new Error(message);
           }
-          throw new Error(message);
+          return response.json();
+        } catch (error) {
+          // Если стек ещё не поднялся или backend недоступен, показываем
+          // автономные демо-данные — прототип должен открываться и без API.
+          try {
+            return demoApi(path);
+          } catch {
+            throw error;
+          }
         }
-        return response.json();
       }
 
       /* ---------- Корзина ---------- */
@@ -954,6 +1090,193 @@ npx @modelcontextprotocol/inspector</pre>
           'Сейчас корзина хранится на устройстве и не отправляется на сервер.</p>';
       }
 
+      /* ---------- Конфигуратор, БП, заказы, профиль ---------- */
+
+      const MOBILE_BUILD = {
+        cpu: 'demo-cpu-2',
+        motherboard: 'demo-mb-2',
+        ram: 'demo-ram-2',
+        gpu: 'demo-gpu-2',
+        psu: 'demo-psu-1',
+        case: 'demo-case-1',
+        cooling: 'demo-cool-1',
+      };
+      const MOBILE_BUILD_CATS = [
+        ['cpu', 'Процессор'],
+        ['motherboard', 'Материнская плата'],
+        ['ram', 'Оперативная память'],
+        ['gpu', 'Видеокарта'],
+        ['psu', 'Блок питания'],
+        ['case', 'Корпус'],
+        ['cooling', 'Охлаждение'],
+      ];
+      const MOBILE_ORDERS_KEY = 'pchelper-mobile-orders';
+      const MOBILE_USER_KEY = 'pchelper-mobile-user';
+
+      function mobileProduct(id) {
+        return DEMO.products.find((product) => product.id === id) || null;
+      }
+
+      function mobileBuildProblems(selected) {
+        const byCat = Object.fromEntries(selected.map((product) => [product.categoryId, product]));
+        const { cpu, motherboard: mb, ram, gpu, psu, cooling: cool, case: pcCase } = byCat;
+        const problems = [];
+        const missing = MOBILE_BUILD_CATS.filter(([cat]) => !byCat[cat]).map(([, label]) => label);
+        if (missing.length) problems.push('Не выбрано: ' + missing.join(', ') + '.');
+        if (cpu && mb && cpu.socket !== mb.socket) problems.push('Сокет процессора и платы не совпадают.');
+        if (mb && ram && !String(mb.mem).split('/').includes(ram.mem)) problems.push('Память не подходит к плате.');
+        if (cpu && gpu && psu) {
+          const recommended = Math.ceil((cpu.tdp + gpu.tdp) * 1.25);
+          if (psu.watts < recommended) problems.push(`БП ${psu.watts} Вт мало, нужно от ${recommended} Вт.`);
+        }
+        if (cool && cpu && cool.tdp < cpu.tdp) problems.push('Охлаждения не хватает.');
+        if (mb && pcCase && mb.form === 'ATX' && pcCase.form === 'mATX') problems.push('Плата не поместится в корпус.');
+        return problems;
+      }
+
+      function renderMobileBuilder() {
+        el('mobile-builder-form').innerHTML = MOBILE_BUILD_CATS.map(([cat, label]) => {
+          const options = DEMO.products.filter((product) => product.categoryId === cat).map((product) =>
+            `<option value="${esc(product.id)}" ${MOBILE_BUILD[cat] === product.id ? 'selected' : ''}>${esc(product.name)} — ${money(product.price)}</option>`).join('');
+          return `<label>${label}<select data-mobile-build="${cat}">${options}</select></label>`;
+        }).join('');
+        renderMobileBuildSummary();
+      }
+
+      function renderMobileBuildSummary() {
+        const selected = MOBILE_BUILD_CATS.map(([cat]) => mobileProduct(MOBILE_BUILD[cat])).filter(Boolean);
+        const total = selected.reduce((sum, product) => sum + Number(product.price), 0);
+        el('mobile-build-total').textContent = money(total);
+        el('mobile-build-list').innerHTML = selected.map((product) => `
+          <article class="card-row">
+            <div><b>${esc(product.name)}</b><div class="small faint">${esc(product.categoryName)}</div></div>
+            <b>${money(product.price)}</b>
+          </article>`).join('');
+        const problems = mobileBuildProblems(selected);
+        const box = el('mobile-build-checks');
+        box.className = 'mobile-checks' + (problems.length ? ' bad' : '');
+        box.innerHTML = problems.length
+          ? `<b>Есть замечания</b><ul>${problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`
+          : '<b>Всё совместимо</b><div class="small">Сокет, память и мощность БП согласованы.</div>';
+        el('mobile-build-add').disabled = problems.length > 0;
+      }
+
+      function addMobileBuild() {
+        MOBILE_BUILD_CATS.map(([cat]) => mobileProduct(MOBILE_BUILD[cat])).filter(Boolean)
+          .forEach((product) => addToCart(product));
+        toast('Сборка добавлена в корзину');
+      }
+
+      function renderMobilePsu() {
+        const options = (cat) => DEMO.products.filter((product) => product.categoryId === cat).map((product) =>
+          `<option value="${esc(product.id)}">${esc(product.name)}</option>`).join('');
+        el('mobile-psu-cpu').innerHTML = options('cpu');
+        el('mobile-psu-gpu').innerHTML = options('gpu');
+      }
+
+      function calcMobilePsu() {
+        const cpu = mobileProduct(el('mobile-psu-cpu').value);
+        const gpu = mobileProduct(el('mobile-psu-gpu').value);
+        if (!cpu || !gpu) return;
+        const recommended = Math.ceil((cpu.tdp + gpu.tdp) * 1.25);
+        const suitable = DEMO.products.filter((product) => product.categoryId === 'psu' && product.watts >= recommended);
+        el('mobile-psu-result').innerHTML = `
+          <div class="small faint">Рекомендуемая мощность</div>
+          <span class="big">${recommended} Вт</span>
+          <p class="small faint">${esc(cpu.name)} (${cpu.tdp} Вт) + ${esc(gpu.name)} (${gpu.tdp} Вт), запас 25%.</p>
+          ${suitable.length ? `<h3>Подходящие блоки</h3>${suitable.map((product) =>
+            `<div class="profile-row"><span>${esc(product.name)} — ${product.watts} Вт</span>
+              <span><b>${money(product.price)}</b> <button class="btn btn-sm" data-add="${esc(product.id)}" type="button">В корзину</button></span></div>`).join('')}`
+            : '<div class="empty">Подходящих блоков нет.</div>'}`;
+      }
+
+      function readMobileOrders() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(MOBILE_ORDERS_KEY) || 'null');
+          if (Array.isArray(saved) && saved.length) return saved;
+        } catch { /* ignore */ }
+        const seed = [
+          { id: 'PCH-M-10421', date: '2026-12-10', status: 'Новый', total: 1216,
+            items: [{ name: 'Intel Core i5-12400F', qty: 1, price: 405 }, { name: 'ASRock B760M-HDV', qty: 1, price: 349 }, { name: 'Kingston Fury 16 ГБ DDR4', qty: 1, price: 129 }, { name: 'Cougar GEX 750', qty: 1, price: 289 }] },
+          { id: 'PCH-M-10405', date: '2026-12-03', status: 'Завершён', total: 1499,
+            items: [{ name: 'Radeon RX 7700 XT', qty: 1, price: 1320 }, { name: 'Zalman i3 Neo', qty: 1, price: 149 }] },
+        ];
+        localStorage.setItem(MOBILE_ORDERS_KEY, JSON.stringify(seed));
+        return seed;
+      }
+
+      function writeMobileOrders(orders) {
+        localStorage.setItem(MOBILE_ORDERS_KEY, JSON.stringify(orders));
+      }
+
+      function renderMobileOrders() {
+        const orders = readMobileOrders();
+        el('mobile-orders').innerHTML = orders.length ? orders.map((order) => `
+          <article class="mobile-order">
+            <div class="row"><b>${esc(order.id)}</b><span class="small faint">${esc(order.status)}</span></div>
+            <div class="small faint">${esc(order.date)}</div>
+            ${order.items.map((item) => `<div class="row small"><span>${esc(item.name)} × ${item.qty}</span><b>${money(item.price * item.qty)}</b></div>`).join('')}
+            <div class="row" style="margin-top:8px"><span>Итого</span><b>${money(order.total)}</b></div>
+          </article>`).join('') : '<div class="empty">Заказов пока нет.</div>';
+      }
+
+      function checkoutMobile() {
+        const items = readCart();
+        if (!items.length) { toast('Корзина пуста'); return; }
+        const total = items.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+        const orders = readMobileOrders();
+        orders.unshift({
+          id: 'PCH-M-' + String(Date.now()).slice(-5),
+          date: new Date().toISOString().slice(0, 10),
+          status: 'Новый',
+          total,
+          items: items.map((item) => ({ name: item.name, qty: item.qty, price: item.price })),
+        });
+        writeMobileOrders(orders);
+        writeCart([]);
+        renderCart();
+        renderMobileOrders();
+        showScreen('orders');
+        toast('Заказ оформлен (демо)');
+      }
+
+      function mobileUser() {
+        try { return JSON.parse(localStorage.getItem(MOBILE_USER_KEY) || 'null'); } catch { return null; }
+      }
+
+      function setMobileUser(user) {
+        if (user) localStorage.setItem(MOBILE_USER_KEY, JSON.stringify(user));
+        else localStorage.removeItem(MOBILE_USER_KEY);
+        renderMobileProfile();
+      }
+
+      function renderMobileProfile() {
+        const user = mobileUser();
+        const orders = readMobileOrders();
+        el('mobile-profile').innerHTML = user ? `
+          <div class="profile-card">
+            <h2>${esc(user.name)}</h2>
+            <div class="profile-row"><span>E-mail</span><b>${esc(user.email)}</b></div>
+            <div class="profile-row"><span>Роль</span><b>${user.role === 'admin' ? 'администратор' : 'покупатель'}</b></div>
+            <div class="profile-row"><span>Заказов</span><b>${orders.length}</b></div>
+            <button class="btn btn-secondary" id="mobile-logout" type="button" style="margin-top:12px;width:100%">Выйти</button>
+          </div>` : `
+          <div class="profile-card">
+            <p>Вы не вошли. В демо можно войти как покупатель.</p>
+            <button class="btn" id="mobile-login" type="button" style="margin-top:12px;width:100%">Войти как демо-покупатель</button>
+          </div>`;
+        const login = el('mobile-login');
+        if (login) login.addEventListener('click', () => {
+          setMobileUser({ name: 'Демо-покупатель', email: 'demo@pchelper.by', role: 'customer' });
+          toast('Вы вошли как демо-покупатель');
+        });
+        const logout = el('mobile-logout');
+        if (logout) logout.addEventListener('click', () => {
+          setMobileUser(null);
+          toast('Вы вышли');
+        });
+      }
+
       /* ---------- Навигация ---------- */
 
       function showScreen(name, options = {}) {
@@ -961,7 +1284,8 @@ npx @modelcontextprotocol/inspector</pre>
           screen.classList.toggle('is-on', screen.id === 'screen-' + name);
         });
 
-        const tab = options.tab || (name === 'detail' ? state.currentTab : name);
+        const subScreens = ['builder', 'psu', 'orders', 'profile'];
+        const tab = options.tab || (name === 'detail' ? state.currentTab : (subScreens.includes(name) ? 'more' : name));
         state.currentTab = tab;
         document.querySelectorAll('.tab').forEach((node) => {
           node.classList.toggle('is-active', node.dataset.screen === tab);
@@ -972,6 +1296,10 @@ npx @modelcontextprotocol/inspector</pre>
         if (name === 'catalog') renderCatalog();
         if (name === 'prebuilt') renderPrebuilt();
         if (name === 'cart') renderCart();
+        if (name === 'builder') renderMobileBuilder();
+        if (name === 'psu') renderMobilePsu();
+        if (name === 'orders') renderMobileOrders();
+        if (name === 'profile') renderMobileProfile();
 
         window.scrollTo(0, 0);
       }
@@ -1311,7 +1639,8 @@ npx @modelcontextprotocol/inspector</pre>
 
       function findProduct(id) {
         if (state.product && state.product.id === id) return state.product;
-        return state.homeProducts.concat(state.catalog.items).find((product) => product.id === id);
+        return state.homeProducts.concat(state.catalog.items).find((product) => product.id === id)
+          || DEMO.products.find((product) => product.id === id);
       }
 
       /* ---------- Поиск с подсказками ---------- */
@@ -1393,6 +1722,16 @@ npx @modelcontextprotocol/inspector</pre>
 
       el('buy-btn').addEventListener('click', () => {
         if (state.product) addToCart(state.product);
+      });
+
+      el('mobile-build-add').addEventListener('click', addMobileBuild);
+      el('mobile-psu-calc').addEventListener('click', calcMobilePsu);
+      document.addEventListener('change', (event) => {
+        const select = event.target.closest('[data-mobile-build]');
+        if (select) {
+          MOBILE_BUILD[select.dataset.mobileBuild] = select.value;
+          renderMobileBuildSummary();
+        }
       });
 
       el('catalog-more').addEventListener('click', () => {
@@ -1480,7 +1819,7 @@ npx @modelcontextprotocol/inspector</pre>
         }
 
         if (event.target.closest('[data-checkout]')) {
-          toast('Оформление заказа появится в курсовой работе');
+          checkoutMobile();
           return;
         }
 
