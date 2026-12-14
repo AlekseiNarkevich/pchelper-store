@@ -283,6 +283,45 @@
       .search input, .qty button { background: #111820; color: var(--text); }
       .product-photo, .cart-thumb { background: #111820; }
     }
+    /* Новые разделы демо: конфигуратор, БП, заказы, админка */
+    .subnav { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .subnav-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; cursor: pointer; }
+    .subnav-btn.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .panel { padding: 28px 0; border-top: 1px solid var(--border); }
+    .panel h2 { font-size: clamp(20px, 2.4vw, 28px); margin-bottom: 6px; }
+    .builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+    .builder-grid label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+    .builder-grid select, .psu-form select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+    .build-summary { display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: start; }
+    .build-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .build-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+    .checks { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--primary-soft); }
+    .checks.ok { background: #e8f6ee; color: #14532d; }
+    .checks.bad { background: #fff1f0; color: #7f1d1d; }
+    .checks ul { margin: 6px 0 0 18px; }
+    .psu-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; align-items: end; margin: 16px 0; }
+    .psu-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+    .psu-result { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 12px; }
+    .psu-big { font-size: 28px; font-weight: 700; color: var(--primary); }
+    .orders-list { display: grid; gap: 12px; }
+    .order-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+    .order-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .status-new { background: #e0f2fe; color: #075985; }
+    .status-work { background: #fef3c7; color: #92400e; }
+    .status-done { background: #dcfce7; color: #166534; }
+    .status-cancel { background: #fee2e2; color: #991b1b; }
+    .admin-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+    .admin-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+    .admin-card b { display: block; font-size: 22px; margin-top: 4px; }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .admin-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 12px; cursor: pointer; font: inherit; }
+    .admin-tab.is-on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .admin-table { width: 100%; border-collapse: collapse; }
+    .admin-table th, .admin-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .admin-table input, .admin-table select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; max-width: 120px; }
+    .admin-review { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+    @media (max-width: 900px) { .build-summary { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -309,6 +348,15 @@
       </div>
     </div>
   </header>
+
+  <div class="container">
+    <nav class="subnav" aria-label="Разделы демо">
+      <button class="subnav-btn" data-view="builder" type="button">Конфигуратор</button>
+      <button class="subnav-btn" data-view="psu" type="button">Калькулятор БП</button>
+      <button class="subnav-btn" data-view="orders" type="button">Заказы</button>
+      <button class="subnav-btn" data-view="admin" id="admin-nav" type="button" hidden>Админка</button>
+    </nav>
+  </div>
 
   <main id="main">
     <div class="container">
@@ -381,6 +429,49 @@
           </form>
         </div>
       </section>
+      <!-- Конфигуратор -->
+      <section class="panel" id="view-builder">
+        <h2>Конфигуратор ПК</h2>
+        <p class="muted">Выберите комплектующие — прототип проверит сокет, память и мощность блока питания.</p>
+        <div class="builder-grid" id="builder-grid"></div>
+        <div class="build-summary">
+          <div>
+            <h3>Ваша сборка</h3>
+            <ul class="build-list" id="build-list"></ul>
+            <div class="checks" id="build-checks"></div>
+          </div>
+          <aside class="psu-result">
+            <div class="muted small">Итого</div>
+            <div class="psu-big" id="build-total">0 BYN</div>
+            <button class="btn" id="build-add" type="button" style="width:100%;margin-top:10px">Добавить сборку в корзину</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Калькулятор БП -->
+      <section class="panel" id="view-psu">
+        <h2>Калькулятор мощности БП</h2>
+        <p class="muted">Упрощённая оценка: (TDP процессора + TDP видеокарты) × 1,25.</p>
+        <div class="psu-form">
+          <label>Процессор<select id="psu-cpu"></select></label>
+          <label>Видеокарта<select id="psu-gpu"></select></label>
+          <button class="btn" id="psu-calc" type="button">Рассчитать</button>
+        </div>
+        <div id="psu-result" class="psu-result"><span class="muted small">Выберите детали и нажмите «Рассчитать».</span></div>
+      </section>
+
+      <!-- Заказы -->
+      <section class="panel" id="view-orders">
+        <h2>Мои заказы</h2>
+        <p class="muted">Демо-заказы сохраняются в браузере. Оформите заказ из корзины, чтобы он появился здесь.</p>
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+
+      <!-- Админка -->
+      <section class="panel" id="view-admin">
+        <h2>Админ-панель</h2>
+        <div id="admin-body"></div>
+      </section>
     </div>
   </main>
 
@@ -436,18 +527,20 @@
     ];
 
     const PRODUCTS = [
-      { id: 'cpu-1', name: 'AMD Ryzen 5 5600', cat: 'cpu', price: 368, vendor: 'AMD', desc: '6 ядер, 12 потоков, сокет AM4, TDP 65 Вт.' },
-      { id: 'cpu-2', name: 'Intel Core i5-12400F', cat: 'cpu', price: 405, vendor: 'Intel', desc: '6 ядер, 12 потоков, сокет LGA1700, TDP 65 Вт.' },
-      { id: 'gpu-1', name: 'Radeon RX 7700 XT', cat: 'gpu', price: 1320, vendor: 'AMD', desc: '12 ГБ GDDR6, gaming 1080p/1440p.' },
-      { id: 'gpu-2', name: 'GeForce RTX 4060', cat: 'gpu', price: 1150, vendor: 'NVIDIA', desc: '8 ГБ GDDR6, DLSS 3, TDP 115 Вт.' },
-      { id: 'ram-1', name: 'Kingston Fury 16 ГБ', cat: 'ram', price: 154, vendor: 'Kingston', desc: 'DDR5 2×8 ГБ, 5600 МГц.' },
-      { id: 'ram-2', name: 'Patriot Viper 32 ГБ', cat: 'ram', price: 289, vendor: 'Patriot', desc: 'DDR5 2×16 ГБ, 6000 МГц.' },
-      { id: 'psu-1', name: 'Cougar GEX 750', cat: 'psu', price: 289, vendor: 'Cougar', desc: '750 Вт, 80 Plus Gold, модульный.' },
-      { id: 'psu-2', name: 'be quiet! System Power 10', cat: 'psu', price: 219, vendor: 'be quiet!', desc: '650 Вт, 80 Plus Bronze.' },
+      { id: 'cpu-1', name: 'AMD Ryzen 5 5600', cat: 'cpu', price: 368, vendor: 'AMD', desc: '6 ядер, 12 потоков, сокет AM4, TDP 65 Вт.', socket: 'AM4', mem: 'DDR4', tdp: 65 },
+      { id: 'cpu-2', name: 'Intel Core i5-12400F', cat: 'cpu', price: 405, vendor: 'Intel', desc: '6 ядер, 12 потоков, сокет LGA1700, TDP 65 Вт.', socket: 'LGA1700', mem: 'DDR4/DDR5', tdp: 65 },
+      { id: 'gpu-1', name: 'Radeon RX 7700 XT', cat: 'gpu', price: 1320, vendor: 'AMD', desc: '12 ГБ GDDR6, gaming 1080p/1440p.', tdp: 245 },
+      { id: 'gpu-2', name: 'GeForce RTX 4060', cat: 'gpu', price: 1150, vendor: 'NVIDIA', desc: '8 ГБ GDDR6, DLSS 3, TDP 115 Вт.', tdp: 115 },
+      { id: 'ram-1', name: 'Kingston Fury 16 ГБ', cat: 'ram', price: 154, vendor: 'Kingston', desc: 'DDR5 2×8 ГБ, 5600 МГц.', mem: 'DDR5' },
+      { id: 'ram-2', name: 'Patriot Viper 32 ГБ', cat: 'ram', price: 289, vendor: 'Patriot', desc: 'DDR5 2×16 ГБ, 6000 МГц.', mem: 'DDR5' },
+      { id: 'ram-3', name: 'Kingston Fury 16 ГБ DDR4', cat: 'ram', price: 129, vendor: 'Kingston', desc: 'DDR4 2×8 ГБ, 3200 МГц.', mem: 'DDR4' },
+      { id: 'psu-1', name: 'Cougar GEX 750', cat: 'psu', price: 289, vendor: 'Cougar', desc: '750 Вт, 80 Plus Gold, модульный.', watts: 750 },
+      { id: 'psu-2', name: 'be quiet! System Power 10', cat: 'psu', price: 219, vendor: 'be quiet!', desc: '650 Вт, 80 Plus Bronze.', watts: 650 },
       { id: 'ssd-1', name: 'Kingston NV3 1 ТБ', cat: 'storage', price: 229, vendor: 'Kingston', desc: 'NVMe PCIe 4.0, до 6000 МБ/с.' },
-      { id: 'mb-1', name: 'ASRock B650M-HDV', cat: 'motherboard', price: 399, vendor: 'ASRock', desc: 'AM5, DDR5, mATX, PCIe 4.0.' },
-      { id: 'case-1', name: 'Zalman i3 Neo', cat: 'case', price: 149, vendor: 'Zalman', desc: 'ATX, 4 вентилятора, стекло.' },
-      { id: 'cool-1', name: 'ID-Cooling SE-214-XT', cat: 'cooling', price: 43, vendor: 'ID-Cooling', desc: 'Башенный кулер, 4 тепловые трубки.' },
+      { id: 'mb-1', name: 'ASRock B650M-HDV', cat: 'motherboard', price: 399, vendor: 'ASRock', desc: 'AM5, DDR5, mATX, PCIe 4.0.', socket: 'AM5', mem: 'DDR5', form: 'mATX' },
+      { id: 'mb-2', name: 'ASRock B760M-HDV', cat: 'motherboard', price: 349, vendor: 'ASRock', desc: 'LGA1700, DDR4, mATX.', socket: 'LGA1700', mem: 'DDR4', form: 'mATX' },
+      { id: 'case-1', name: 'Zalman i3 Neo', cat: 'case', price: 149, vendor: 'Zalman', desc: 'ATX, 4 вентилятора, стекло.', form: 'ATX' },
+      { id: 'cool-1', name: 'ID-Cooling SE-214-XT', cat: 'cooling', price: 43, vendor: 'ID-Cooling', desc: 'Башенный кулер, 4 тепловые трубки.', tdp: 180 },
     ];
 
     const PRODUCT_IMAGES = {
@@ -457,10 +550,12 @@
       'gpu-2': 'images/demo/gpu-rtx.webp',
       'ram-1': 'images/demo/ram-ddr5.webp',
       'ram-2': 'images/demo/ram-ddr5.webp',
+      'ram-3': 'images/demo/ram-ddr4.webp',
       'psu-1': 'images/demo/psu-750.webp',
       'psu-2': 'images/demo/psu-650.webp',
       'ssd-1': 'images/demo/ssd-kingston.webp',
       'mb-1': 'images/demo/mb-b650.webp',
+      'mb-2': 'images/demo/mb-b650.webp',
       'case-1': 'images/demo/case-rgb.webp',
       'cool-1': 'images/demo/cooler.webp',
     };
@@ -471,10 +566,46 @@
       { id: 'b2', name: 'Игровой ПК 1', task: 'Игры 1080p', price: 3307 },
     ];
 
-    const state = { view: 'home', category: '', query: '', sort: 'price_asc', cart: readCart(), user: readUser() };
+    const DEMO_REVIEWS = [
+      { id: 1, product: 'AMD Ryzen 5 5600', author: 'Максим', rating: 5, text: 'Отличный процессор за свои деньги, в играх не греется.', status: 'опубликован' },
+      { id: 2, product: 'Cougar GEX 750', author: 'Анна', rating: 4, text: 'Тихий блок питания, хватает с запасом.', status: 'опубликован' },
+      { id: 3, product: 'Kingston Fury 16 ГБ', author: 'Илья', rating: 5, text: 'Память работает стабильно, XMP завёлся сразу.', status: 'на модерации' },
+    ];
+
+    const state = {
+      view: 'home',
+      category: '',
+      query: '',
+      sort: 'price_asc',
+      cart: readCart(),
+      user: readUser(),
+      orders: readOrders(),
+      overrides: readOverrides(),
+      reviews: readReviews(),
+      adminTab: 'orders',
+      build: {
+        cpu: 'cpu-2',
+        motherboard: 'mb-2',
+        ram: 'ram-3',
+        gpu: 'gpu-2',
+        psu: 'psu-1',
+        case: 'case-1',
+        cooling: 'cool-1',
+      },
+    };
     const $ = (id) => document.getElementById(id);
     const money = (value) => `${new Intl.NumberFormat('ru-RU').format(value)} BYN`;
     const categoryName = (id) => CATEGORIES.find((c) => c.id === id)?.name || '';
+
+    // Заглушка для «битых» картинок: демо должно выглядеть аккуратно
+    // даже если файл не попал в архив или открыт из другой папки.
+    document.addEventListener('error', (event) => {
+      const img = event.target;
+      if (img && img.tagName === 'IMG' && !img.dataset.fallback) {
+        img.dataset.fallback = '1';
+        img.src = 'demo-product.svg';
+      }
+    }, true);
 
     function readCart() {
       try { return JSON.parse(localStorage.getItem('pchelper-demo-cart') || '[]'); } catch { return []; }
@@ -492,6 +623,52 @@
       else localStorage.removeItem('pchelper-demo-user');
       renderLogin();
     }
+
+    function readOrders() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('pchelper-demo-orders') || 'null');
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch { /* повреждённое хранилище — начнём заново */ }
+      const seed = [
+        { id: 'PCH-DEMO-10421', date: '2026-12-10', email: 'demo@pchelper.by', status: 'Новый', total: 1216,
+          items: [{ name: 'Intel Core i5-12400F', qty: 1, price: 405 }, { name: 'ASRock B760M-HDV', qty: 1, price: 349 }, { name: 'Kingston Fury 16 ГБ DDR4', qty: 1, price: 129 }, { name: 'Cougar GEX 750', qty: 1, price: 289 }] },
+        { id: 'PCH-DEMO-10418', date: '2026-12-08', email: 'demo@pchelper.by', status: 'В работе', total: 946,
+          items: [{ name: 'AMD Ryzen 5 5600', qty: 1, price: 368 }, { name: 'Kingston Fury 16 ГБ', qty: 1, price: 154 }, { name: 'Kingston NV3 1 ТБ', qty: 1, price: 229 }, { name: 'ID-Cooling SE-214-XT', qty: 1, price: 43 }] },
+        { id: 'PCH-DEMO-10405', date: '2026-12-03', email: 'demo@pchelper.by', status: 'Завершён', total: 1499,
+          items: [{ name: 'Radeon RX 7700 XT', qty: 1, price: 1320 }, { name: 'Zalman i3 Neo', qty: 1, price: 149 }] },
+      ];
+      localStorage.setItem('pchelper-demo-orders', JSON.stringify(seed));
+      return seed;
+    }
+    function writeOrders() {
+      localStorage.setItem('pchelper-demo-orders', JSON.stringify(state.orders));
+      renderOrders(); renderAdmin();
+    }
+    function readOverrides() {
+      try { return JSON.parse(localStorage.getItem('pchelper-demo-overrides') || '{}'); } catch { return {}; }
+    }
+    function writeOverrides() {
+      localStorage.setItem('pchelper-demo-overrides', JSON.stringify(state.overrides));
+    }
+    function readReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('pchelper-demo-reviews') || 'null');
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch { /* повреждённое хранилище — начнём заново */ }
+      const seed = DEMO_REVIEWS.slice();
+      localStorage.setItem('pchelper-demo-reviews', JSON.stringify(seed));
+      return seed;
+    }
+    function writeReviews() {
+      localStorage.setItem('pchelper-demo-reviews', JSON.stringify(state.reviews));
+      renderAdmin();
+    }
+    function productById(id) {
+      const base = PRODUCTS.find((item) => item.id === id);
+      if (!base) return null;
+      return { ...base, ...(state.overrides[id] || {}) };
+    }
+
     function toast(message) {
       const node = $('toast');
       node.textContent = message;
@@ -510,6 +687,187 @@
     function renderLogin() {
       $('login-btn').textContent = state.user ? state.user.name : 'Войти';
       $('login-btn').classList.toggle('btn-secondary', !state.user);
+      $('admin-nav').hidden = state.user?.role !== 'admin';
+    }
+
+    const BUILD_CATS = [
+      ['cpu', 'Процессор'],
+      ['motherboard', 'Материнская плата'],
+      ['ram', 'Оперативная память'],
+      ['gpu', 'Видеокарта'],
+      ['psu', 'Блок питания'],
+      ['case', 'Корпус'],
+      ['cooling', 'Охлаждение'],
+    ];
+
+    function renderBuilder() {
+      $('builder-grid').innerHTML = BUILD_CATS.map(([cat, label]) => {
+        const options = PRODUCTS.filter((p) => p.cat === cat).map((p) =>
+          `<option value="${p.id}" ${state.build[cat] === p.id ? 'selected' : ''}>${p.name} — ${money(p.price)}</option>`).join('');
+        return `<label>${label}<select class="build-select" data-build-cat="${cat}">${options}</select></label>`;
+      }).join('');
+      renderBuildSummary();
+    }
+
+    function renderBuildSummary() {
+      const selected = BUILD_CATS.map(([cat]) => productById(state.build[cat])).filter(Boolean);
+      const total = selected.reduce((sum, p) => sum + Number(p.price), 0);
+      $('build-total').textContent = money(total);
+      $('build-list').innerHTML = selected.length ? selected.map((p) =>
+        `<li><span>${categoryName(p.cat)}: ${p.name}</span><b>${money(p.price)}</b></li>`).join('') : '<li>Ничего не выбрано</li>';
+      const problems = buildProblems(selected);
+      const box = $('build-checks');
+      box.className = 'checks ' + (problems.length ? 'bad' : 'ok');
+      box.innerHTML = problems.length
+        ? `<b>Проверка совместимости: есть замечания</b><ul>${problems.map((x) => `<li>${x}</li>`).join('')}</ul>`
+        : '<b>Проверка совместимости: всё в порядке</b><div class="small">Сокет, память и мощность БП согласованы.</div>';
+      $('build-add').disabled = problems.length > 0;
+    }
+
+    function buildProblems(selected) {
+      const byCat = Object.fromEntries(selected.map((p) => [p.cat, p]));
+      const { cpu, motherboard: mb, ram, gpu, psu, cooling: cool, case: pcCase } = byCat;
+      const problems = [];
+      const missing = BUILD_CATS.filter(([cat]) => !byCat[cat]).map(([, label]) => label);
+      if (missing.length) problems.push('Не выбрано: ' + missing.join(', ') + '.');
+      if (cpu && mb && cpu.socket !== mb.socket) {
+        problems.push(`Сокет процессора ${cpu.socket} не совпадает с сокетом платы ${mb.socket}.`);
+      }
+      if (mb && ram && !String(mb.mem).split('/').includes(ram.mem)) {
+        problems.push(`Память ${ram.mem} не подходит к плате (${mb.mem}).`);
+      }
+      if (cpu && gpu && psu) {
+        const recommended = Math.ceil((cpu.tdp + gpu.tdp) * 1.25);
+        if (psu.watts < recommended) {
+          problems.push(`Блоку питания ${psu.watts} Вт мало: рекомендуется от ${recommended} Вт.`);
+        }
+      }
+      if (cool && cpu && cool.tdp < cpu.tdp) {
+        problems.push('Охлаждения не хватает для этого процессора.');
+      }
+      if (mb && pcCase && mb.form === 'ATX' && pcCase.form === 'mATX') {
+        problems.push('Плата ATX не поместится в корпус mATX.');
+      }
+      return problems;
+    }
+
+    function addBuildToCart() {
+      const selected = BUILD_CATS.map(([cat]) => productById(state.build[cat])).filter(Boolean);
+      selected.forEach((p) => {
+        const existing = state.cart.find((item) => item.id === p.id);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ id: p.id, name: p.name, price: p.price, qty: 1, img: p.img });
+      });
+      writeCart();
+      toast('Сборка добавлена в корзину');
+    }
+
+    function renderPsuOptions() {
+      const options = (cat) => PRODUCTS.filter((p) => p.cat === cat).map((p) =>
+        `<option value="${p.id}">${p.name}</option>`).join('');
+      $('psu-cpu').innerHTML = options('cpu');
+      $('psu-gpu').innerHTML = options('gpu');
+    }
+
+    function calcPsu() {
+      const cpu = productById($('psu-cpu').value);
+      const gpu = productById($('psu-gpu').value);
+      if (!cpu || !gpu) return;
+      const recommended = Math.ceil((cpu.tdp + gpu.tdp) * 1.25);
+      const suitable = PRODUCTS.filter((p) => p.cat === 'psu' && p.watts >= recommended).sort((a, b) => a.price - b.price);
+      $('psu-result').innerHTML = `
+        <div class="muted small">Рекомендуемая мощность</div>
+        <div class="psu-big">${recommended} Вт</div>
+        <p class="small muted">${cpu.name} (${cpu.tdp} Вт) + ${gpu.name} (${gpu.tdp} Вт), запас 25%.</p>
+        ${suitable.length ? `<h3>Подходящие блоки питания</h3><ul class="build-list">
+          ${suitable.map((p) => `<li><span>${p.name} — ${p.watts} Вт</span><span><b>${money(p.price)}</b>
+            <button class="btn btn-sm" data-add="${p.id}" type="button">В корзину</button></span></li>`).join('')}
+        </ul>` : '<div class="empty">Подходящих блоков питания нет.</div>'}`;
+    }
+
+    function statusClass(status) {
+      if (status === 'Новый') return 'status-new';
+      if (status === 'В работе' || status === 'Готов к выдаче') return 'status-work';
+      if (status === 'Завершён') return 'status-done';
+      if (status === 'Отменён') return 'status-cancel';
+      return 'status-new';
+    }
+
+    function renderOrders() {
+      $('orders-list').innerHTML = state.orders.length ? state.orders.map((order) => `
+        <article class="order-card">
+          <div class="order-head">
+            <div><b>${order.id}</b><div class="small muted">${order.date} · ${order.email || 'demo@pchelper.by'}</div></div>
+            <span class="status ${statusClass(order.status)}">${order.status}</span>
+          </div>
+          <ul class="build-list" style="margin-top:10px">
+            ${order.items.map((item) => `<li><span>${item.name} × ${item.qty}</span><b>${money(item.price * item.qty)}</b></li>`).join('')}
+          </ul>
+          <div class="order-head" style="margin-top:10px"><span class="muted">Итого</span><b>${money(order.total)}</b></div>
+        </article>`).join('') : '<div class="empty">Заказов пока нет. Оформите заказ из корзины.</div>';
+    }
+
+    function renderAdmin() {
+      const body = $('admin-body');
+      if (state.user?.role !== 'admin') {
+        body.innerHTML = `<div class="checks bad"><b>Нужны права администратора</b>
+          <div class="small">Войдите как <code>admin@pchelper.by</code> / <code>admin2026</code>.</div>
+          <button class="btn" id="admin-login" type="button" style="margin-top:10px">Войти как админ</button></div>`;
+        $('admin-login').addEventListener('click', openLogin);
+        return;
+      }
+      const revenue = state.orders.reduce((sum, order) => sum + order.total, 0);
+      const lowStock = PRODUCTS.filter((p) => Number(state.overrides[p.id]?.stock ?? p.stock ?? 5) <= 2).length;
+      body.innerHTML = `
+        <div class="admin-summary">
+          <div class="admin-card">Заказы<b>${state.orders.length}</b></div>
+          <div class="admin-card">Выручка<b>${money(revenue)}</b></div>
+          <div class="admin-card">Товары<b>${PRODUCTS.length}</b></div>
+          <div class="admin-card">Нет в наличии<b>${lowStock}</b></div>
+        </div>
+        <div class="admin-tabs">
+          ${[['orders', 'Заказы'], ['products', 'Товары'], ['reviews', 'Отзывы']].map(([key, label]) =>
+            `<button class="admin-tab ${state.adminTab === key ? 'is-on' : ''}" data-admin-tab="${key}" type="button">${label}</button>`).join('')}
+        </div>
+        <div id="admin-panel"></div>`;
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      const panel = $('admin-panel');
+      if (state.adminTab === 'orders') {
+        panel.innerHTML = `<table class="admin-table"><thead><tr><th>Заказ</th><th>Покупатель</th><th>Сумма</th><th>Статус</th></tr></thead><tbody>
+          ${state.orders.map((order) => `<tr>
+            <td><b>${order.id}</b><div class="small muted">${order.date}</div></td>
+            <td>${order.email || 'demo@pchelper.by'}</td>
+            <td>${money(order.total)}</td>
+            <td><select data-order-status="${order.id}">
+              ${['Новый', 'В работе', 'Готов к выдаче', 'Завершён', 'Отменён'].map((status) =>
+                `<option ${order.status === status ? 'selected' : ''}>${status}</option>`).join('')}
+            </select></td></tr>`).join('')}
+        </tbody></table>`;
+      } else if (state.adminTab === 'products') {
+        panel.innerHTML = `<table class="admin-table"><thead><tr><th>Товар</th><th>Цена, BYN</th><th>Остаток</th><th></th></tr></thead><tbody>
+          ${PRODUCTS.map((base) => {
+            const p = productById(base.id);
+            return `<tr><td>${p.name}<div class="small muted">${categoryName(p.cat)}</div></td>
+              <td><input type="number" min="0" data-product-price="${p.id}" value="${p.price}" /></td>
+              <td><input type="number" min="0" data-product-stock="${p.id}" value="${p.stock ?? 5}" /></td>
+              <td><button class="btn btn-sm" data-save-product="${p.id}" type="button">Сохранить</button></td></tr>`;
+          }).join('')}
+        </tbody></table>`;
+      } else {
+        panel.innerHTML = state.reviews.length ? state.reviews.map((review) => `
+          <article class="admin-review">
+            <div class="order-head"><b>${review.product}</b><span class="status ${statusClass(review.status)}">${review.status}</span></div>
+            <div class="small muted">${review.author} · ${review.rating}/5</div>
+            <p>${review.text}</p>
+            <div class="modal-actions">
+              ${review.status !== 'опубликован' ? `<button class="btn btn-sm" data-review-publish="${review.id}" type="button">Опубликовать</button>` : ''}
+              <button class="btn btn-ghost btn-sm" data-review-delete="${review.id}" type="button">Удалить</button>
+            </div>
+          </article>`).join('') : '<div class="empty">Отзывов нет.</div>';
+      }
     }
 
     function renderCategories() {
@@ -568,7 +926,7 @@
     function addToCart(product) {
       const existing = state.cart.find((item) => item.id === product.id);
       if (existing) existing.qty += 1;
-      else state.cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      else state.cart.push({ id: product.id, name: product.name, price: product.price, qty: 1, img: product.img });
       writeCart();
       toast(`«${product.name}» добавлен в корзину`);
     }
@@ -593,29 +951,52 @@
     function checkout() {
       if (!state.cart.length) { toast('Корзина пуста'); return; }
       if (!state.user) { closeCart(); openLogin(); toast('Войдите, чтобы оформить заказ'); return; }
-      const number = 'PCH-DEMO-' + String(Date.now()).slice(-5);
+      const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const order = {
+        id: 'PCH-DEMO-' + String(Date.now()).slice(-5),
+        date: new Date().toISOString().slice(0, 10),
+        email: state.user.email,
+        status: 'Новый',
+        total,
+        items: state.cart.map((item) => ({ name: item.name, qty: item.qty, price: item.price })),
+      };
+      state.orders.unshift(order);
       state.cart = [];
       writeCart();
+      writeOrders();
       closeCart();
-      toast(`Заказ ${number} оформлен (демо)`);
+      toast(`Заказ ${order.id} оформлен (демо)`);
+      state.view = 'orders';
+      $('view-orders').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Делегирование кликов: карточки, фильтры, корзина.
+    // Делегирование кликов: карточки, фильтры, корзина, новые разделы.
     document.addEventListener('click', (event) => {
       const view = event.target.closest('[data-view]');
       if (view) {
-        state.view = view.dataset.view;
+        const nextView = view.dataset.view;
+        if (nextView === 'admin' && state.user?.role !== 'admin') {
+          openLogin();
+          toast('Войдите как администратор: admin@pchelper.by / admin2026');
+          return;
+        }
+        state.view = nextView;
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.view === state.view));
+        document.querySelectorAll('.subnav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.view === state.view));
         if (state.view === 'mcp') $('view-mcp').scrollIntoView({ behavior: 'smooth' });
         else if (state.view === 'prebuilt') { state.category = ''; $('search-input').value = ''; state.query = ''; renderProducts(); }
         else if (state.view === 'catalog') { $('filters').scrollIntoView({ behavior: 'smooth' }); }
+        else if (state.view === 'builder') { renderBuilder(); $('view-builder').scrollIntoView({ behavior: 'smooth' }); }
+        else if (state.view === 'psu') { renderPsuOptions(); $('view-psu').scrollIntoView({ behavior: 'smooth' }); }
+        else if (state.view === 'orders') { renderOrders(); $('view-orders').scrollIntoView({ behavior: 'smooth' }); }
+        else if (state.view === 'admin') { renderAdmin(); $('view-admin').scrollIntoView({ behavior: 'smooth' }); }
         else window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       const cat = event.target.closest('[data-cat]');
       if (cat) { state.category = cat.dataset.cat; renderCategories(); renderProducts(); $('filters').scrollIntoView({ behavior: 'smooth' }); return; }
       const add = event.target.closest('[data-add]');
-      if (add) { const p = PRODUCTS.find((x) => x.id === add.dataset.add); if (p) addToCart(p); $('product-modal').classList.remove('is-on'); return; }
+      if (add) { const p = productById(add.dataset.add); if (p) addToCart(p); $('product-modal').classList.remove('is-on'); return; }
       const open = event.target.closest('[data-open]');
       if (open) { openProduct(open.dataset.open); return; }
       const qty = event.target.closest('[data-qty]');
@@ -626,6 +1007,50 @@
       }
       const remove = event.target.closest('[data-remove]');
       if (remove) { state.cart = state.cart.filter((x) => x.id !== remove.dataset.remove); writeCart(); return; }
+      const adminTab = event.target.closest('[data-admin-tab]');
+      if (adminTab) { state.adminTab = adminTab.dataset.adminTab; renderAdmin(); return; }
+      const saveProduct = event.target.closest('[data-save-product]');
+      if (saveProduct) {
+        const id = saveProduct.dataset.saveProduct;
+        const price = Number(document.querySelector(`[data-product-price="${id}"]`).value);
+        const stock = Number(document.querySelector(`[data-product-stock="${id}"]`).value);
+        state.overrides[id] = { ...(state.overrides[id] || {}), price, stock };
+        const base = PRODUCTS.find((p) => p.id === id);
+        if (base) { base.price = price; base.stock = stock; }
+        writeOverrides();
+        renderAdmin();
+        renderProducts();
+        renderBuilder();
+        toast('Товар обновлён');
+        return;
+      }
+      const publish = event.target.closest('[data-review-publish]');
+      if (publish) {
+        const review = state.reviews.find((r) => String(r.id) === publish.dataset.reviewPublish);
+        if (review) { review.status = 'опубликован'; writeReviews(); toast('Отзыв опубликован'); }
+        return;
+      }
+      const delReview = event.target.closest('[data-review-delete]');
+      if (delReview) {
+        state.reviews = state.reviews.filter((r) => String(r.id) !== delReview.dataset.reviewDelete);
+        writeReviews();
+        toast('Отзыв удалён');
+        return;
+      }
+    });
+
+    document.addEventListener('change', (event) => {
+      const buildSelect = event.target.closest('[data-build-cat]');
+      if (buildSelect) {
+        state.build[buildSelect.dataset.buildCat] = buildSelect.value;
+        renderBuildSummary();
+        return;
+      }
+      const orderStatus = event.target.closest('[data-order-status]');
+      if (orderStatus) {
+        const order = state.orders.find((o) => o.id === orderStatus.dataset.orderStatus);
+        if (order) { order.status = orderStatus.value; writeOrders(); toast('Статус заказа обновлён'); }
+      }
     });
 
     $('search-form').addEventListener('submit', (event) => { event.preventDefault(); state.query = $('search-input').value.trim(); renderProducts(); });
@@ -642,10 +1067,25 @@
       event.preventDefault();
       const email = $('login-email').value.trim();
       const password = $('login-password').value;
-      if (email !== 'demo@pchelper.by' || password !== 'demo1234') { toast('Неверный демо-логин или пароль'); return; }
-      writeUser({ name: 'Демо-покупатель', email });
-      closeLogin(); toast('Вы вошли как демо-покупатель');
+      const accounts = {
+        'demo@pchelper.by': { password: 'demo1234', name: 'Демо-покупатель', role: 'customer' },
+        'admin@pchelper.by': { password: 'admin2026', name: 'Администратор', role: 'admin' },
+      };
+      const account = accounts[email];
+      if (!account || account.password !== password) { toast('Неверный демо-логин или пароль'); return; }
+      writeUser({ name: account.name, email, role: account.role });
+      closeLogin();
+      if (account.role === 'admin') {
+        toast('Вы вошли как администратор');
+        renderAdmin();
+        state.view = 'admin';
+        $('view-admin').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        toast('Вы вошли как демо-покупатель');
+      }
     });
+    $('build-add').addEventListener('click', addBuildToCart);
+    $('psu-calc').addEventListener('click', calcPsu);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') { closeCart(); closeLogin(); $('product-modal').classList.remove('is-on'); }
     });
@@ -709,6 +1149,7 @@
     });
 
     renderCategories(); renderProducts(); renderCart(); renderBadge(); renderLogin();
+    renderBuilder(); renderPsuOptions(); renderOrders(); renderAdmin();
   </script>
 </body>
 </html>

@@ -107,6 +107,12 @@ export default function Header() {
           >
             Готовые ПК
           </NavLink>
+          <NavLink
+            className={({ isActive }) => `nav-pill${isActive ? ' is-active' : ''}`}
+            to="/psu"
+          >
+            Калькулятор БП
+          </NavLink>
         </nav>
 
         <div className="header-tools">

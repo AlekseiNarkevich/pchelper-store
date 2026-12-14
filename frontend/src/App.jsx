@@ -11,6 +11,7 @@ import NotFound from './pages/NotFound.jsx';
 import Prebuilt from './pages/Prebuilt.jsx';
 import Product from './pages/Product.jsx';
 import Profile from './pages/Profile.jsx';
+import Psu from './pages/Psu.jsx';
 import RequireAuth from './components/RequireAuth.jsx';
 
 /**
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/catalog/:category" element={<Catalog />} />
           <Route path="/product/:id" element={<Product />} />
           <Route path="/prebuilt" element={<Prebuilt />} />
+          <Route path="/psu" element={<Psu />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/login" element={<Login />} />
           <Route
