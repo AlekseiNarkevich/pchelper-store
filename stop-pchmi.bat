@@ -1,7 +1,12 @@
 @echo off
 chcp 65001 >nul
+title PCHelper - остановка стека
 cd /d "%~dp0"
+
 echo Останавливаю PCHelper...
 docker compose --profile mcp down
+echo.
 echo Готово.
-pause
+echo.
+echo Нажмите любую клавишу, чтобы закрыть окно...
+pause >nul

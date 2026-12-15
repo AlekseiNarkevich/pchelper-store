@@ -1,5 +1,6 @@
 @echo off
 chcp 65001 >nul
+title PCHelper - запуск стека
 cd /d "%~dp0"
 
 echo ============================================
@@ -10,7 +11,9 @@ echo.
 where docker >nul 2>nul
 if errorlevel 1 (
   echo [ОШИБКА] Docker не найден. Установите Docker Desktop.
-  pause
+  echo.
+  echo Нажмите любую клавишу, чтобы закрыть окно...
+  pause >nul
   exit /b 1
 )
 
@@ -25,7 +28,9 @@ echo [2/3] Поднимаю контейнеры...
 docker compose up -d --build
 if errorlevel 1 (
   echo [ОШИБКА] Не удалось поднять стек. Проверьте Docker Desktop.
-  pause
+  echo.
+  echo Нажмите любую клавишу, чтобы закрыть окно...
+  pause >nul
   exit /b 1
 )
 
@@ -49,7 +54,9 @@ docker compose ps
 start "" "http://localhost:8080"
 start "" "http://localhost:8080/mobile.html"
 start "" "http://localhost:8080/web-demo.html"
-pause
+echo.
+echo Нажмите любую клавишу, чтобы закрыть окно...
+pause >nul
 exit /b 0
 
 :wait_web
