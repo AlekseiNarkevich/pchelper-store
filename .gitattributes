@@ -1,0 +1,4 @@
+# Windows batch files must use CRLF: cmd.exe reads LF-only .bat incorrectly,
+# especially with chcp 65001 and Cyrillic messages.
+*.bat text eol=crlf
+*.cmd text eol=crlf
