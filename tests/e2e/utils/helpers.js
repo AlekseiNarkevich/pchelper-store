@@ -22,3 +22,13 @@ export async function firstProductId(request) {
   const body = await response.json();
   return body.items[0].id;
 }
+
+/**
+ * Возвращает товар с достаточным остатком для проверки увеличения количества.
+ * Тест не зависит от того, сколько единиц осталось у самого дешёвого товара.
+ */
+export async function productWithStock(request, minStock = 3) {
+  const response = await request.get(`${API}/products?limit=100&sort=price_asc`);
+  const body = await response.json();
+  return body.items.find((item) => Number(item.stock ?? 0) >= minStock) || body.items[0];
+}

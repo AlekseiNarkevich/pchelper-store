@@ -1,8 +1,13 @@
+/**
+ * PCHMI — дополнительные API-проверки: health, валидация лимитов
+ * и граничные случаи каталога.
+ */
 import { expect, test } from '@playwright/test';
 
+// Базовый адрес API; по умолчанию — локальный backend.
 const API = process.env.API_URL || 'http://127.0.0.1:3001/api/v1';
 
-test.describe('PCHelper — дополнительные API-проверки', () => {
+test.describe('PCHelper - дополнительные API-проверки', () => {
   test('health возвращает ok', async ({ request }) => {
     const response = await request.get(`${API}/health`);
     expect(response.ok()).toBeTruthy();

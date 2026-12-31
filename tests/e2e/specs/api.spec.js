@@ -1,5 +1,10 @@
+/**
+ * PCHMI — интеграционные API-тесты: категории, каталог, поиск,
+ * фильтры и постраничная выдача REST API.
+ */
 import { expect, test } from '@playwright/test';
 
+// Базовый адрес API; по умолчанию — локальный backend.
 const API = process.env.API_URL || 'http://127.0.0.1:3001/api/v1';
 
 test.describe('PCHelper — API (интеграционные тесты)', () => {

@@ -1,3 +1,7 @@
+/**
+ * PCHMI — расширенные UI-тесты: навигация, карточка товара, корзина,
+ * оформление заказа и адаптивность ключевых экранов.
+ */
 import { expect, test } from '@playwright/test';
 
 import CartPage from '../pages/CartPage.js';
@@ -6,7 +10,7 @@ import HomePage from '../pages/HomePage.js';
 import LoginPage from '../pages/LoginPage.js';
 import ProductPage from '../pages/ProductPage.js';
 import ProfilePage from '../pages/ProfilePage.js';
-import { firstProductId, loginAs } from '../utils/helpers.js';
+import { firstProductId, loginAs, productWithStock } from '../utils/helpers.js';
 
 test.describe('PCHelper — расширенные UI-сценарии', () => {
   test('LR9-01: пустая корзина имеет h1', async ({ page }) => {
@@ -86,11 +90,13 @@ test.describe('PCHelper — расширенные UI-сценарии', () => {
     await expect(cart.rows()).toHaveCount(1);
   });
 
-  test('количество меняет сумму в корзине', async ({ page }) => {
-    const catalog = new CatalogPage(page);
+  test('количество меняет сумму в корзине', async ({ page, request }) => {
+    // Берём товар с остатком не меньше 3, чтобы кнопка «+» была доступна.
+    const product = await productWithStock(request, 3);
+    const productPage = new ProductPage(page);
     const cart = new CartPage(page);
-    await catalog.goto('/catalog');
-    await catalog.addFirstToCart();
+    await productPage.goto(`/product/${product.id}`);
+    await productPage.addToCart();
     await cart.goto('/cart');
     const before = await cart.total().innerText();
     await cart.increaseFirstQty();

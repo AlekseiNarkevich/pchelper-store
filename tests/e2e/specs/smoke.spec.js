@@ -1,3 +1,7 @@
+/**
+ * PCHMI — smoke-тесты основных пользовательских сценариев:
+ * главная, каталог, корзина, вход и профиль.
+ */
 import { expect, test } from '@playwright/test';
 
 import CartPage from '../pages/CartPage.js';
@@ -12,7 +16,8 @@ test.describe('PCHelper — критические пользовательск�
     await home.goto('/');
 
     await expect(home.categoryCards()).toHaveCount(8);
-    await expect(home.productCards()).toHaveCount(9);
+    // На главной витрина показывает 8 недорогих товаров.
+    await expect(home.productCards()).toHaveCount(8);
   });
 
   test('каталог показывает карточки и чипы категорий', async ({ page }) => {

@@ -7,7 +7,8 @@ export default class HomePage extends BasePage {
   }
 
   productCards() {
-    return this.page.locator('.product-card');
+    // Карточки товаров в первой витрине; ниже идут ещё готовые сборки.
+    return this.page.locator('.product-grid').first().locator('.product-card');
   }
 
   async openCatalog() {
