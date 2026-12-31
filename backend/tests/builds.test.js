@@ -138,6 +138,11 @@ test('калькулятор БП проверяет параметры запр
 
   const unknown = await request('/api/v1/psu?cpu=cpu:9999');
   assert.equal(unknown.status, 404);
+
+  // Процессор без встроенной графики и без видеокарты — ошибка валидации.
+  const noGpu = await request('/api/v1/psu?cpu=cpu:8');
+  assert.equal(noGpu.status, 400);
+  assert.equal(noGpu.body.error.code, 'VALIDATION_ERROR');
 });
 
 test('сохранённая сборка создаётся, читается, обновляется и удаляется', async () => {
