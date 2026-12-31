@@ -161,6 +161,8 @@ export default function PsuCalculator() {
     (product) => product && Number(product.stock ?? 0) <= 0,
   );
   const selectionComplete = Boolean(cpuId && (gpuId || integrated));
+  // Процессор без встроенной графики требует дискретную видеокарту.
+  const noGraphics = Boolean(selectedCpu && !integrated && !gpuId);
   const canBuild = selectionComplete && unavailable.length === 0;
 
   function pickCpu(product) {
@@ -185,6 +187,11 @@ export default function PsuCalculator() {
   async function handleCalculate() {
     setError('');
     setPsuId('');
+    if (noGraphics) {
+      setResult(null);
+      setError('У выбранного процессора нет встроенной графики — выберите видеокарту');
+      return;
+    }
     setCalculating(true);
     try {
       setResult(await calculatePsu(cpuId, integrated && !gpuId ? null : gpuId));
@@ -286,8 +293,13 @@ export default function PsuCalculator() {
           <div className="psu-calc-row">
             <button
               className="btn"
-              disabled={calculating || !cpuId}
+              disabled={calculating || !cpuId || noGraphics}
               onClick={handleCalculate}
+              title={
+                noGraphics
+                  ? 'У процессора нет встроенной графики — выберите видеокарту'
+                  : undefined
+              }
               type="button"
             >
               {calculating ? 'Считаем…' : 'Рассчитать мощность'}
@@ -309,6 +321,11 @@ export default function PsuCalculator() {
             >
               Собрать ПК
             </button>
+            {noGraphics && (
+              <span className="psu-stock-warning">
+                У процессора нет встроенной графики — выберите видеокарту.
+              </span>
+            )}
             {unavailable.length > 0 && (
               <span className="psu-stock-warning">
                 Нет в наличии: {unavailable.map((item) => item.name).join(', ')}. Расчёт

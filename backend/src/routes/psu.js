@@ -13,6 +13,7 @@ import { apiError, validation } from '../domain/errors.js';
 import { getProduct, listProducts } from '../repositories/catalog.repository.js';
 import {
   boolField,
+  hasIntegratedGraphics,
   numField,
   recommendPsu,
   textField,
@@ -51,6 +52,14 @@ router.get(
       }
       gpu = await getProduct(gpuId);
       if (!gpu) throw apiError(404, 'PRODUCT_NOT_FOUND', 'Видеокарта не найдена');
+    }
+
+    // Без видеокарты и без встроенной графики компьютер не выведет изображение —
+    // такой расчёт не имеет смысла, возвращаем понятную ошибку 400.
+    if (!gpu && !hasIntegratedGraphics(cpu)) {
+      throw validation(
+        'У выбранного процессора нет встроенной графики — выберите видеокарту',
+      );
     }
 
     const recommendation = recommendPsu(cpu, gpu);

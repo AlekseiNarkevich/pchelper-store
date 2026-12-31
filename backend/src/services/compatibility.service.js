@@ -329,7 +329,7 @@ export function checkCompatibility(selection) {
   }
 
   if (!gpu && cpu && !hasIntegratedGraphics(cpu)) {
-    warnings.push(
+    errors.push(
       'Дискретная видеокарта не выбрана, а у процессора нет встроенной графики: изображения не будет.',
     );
   }
