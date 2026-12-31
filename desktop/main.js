@@ -6,6 +6,7 @@
 const { app, BrowserWindow, dialog, shell } = require('electron');
 const fs = require('fs');
 const http = require('http');
+const net = require('net');
 const path = require('path');
 const { spawn } = require('child_process');
 
@@ -19,7 +20,40 @@ const { spawn } = require('child_process');
  * @version 2.0
  */
 
-const BACKEND_PORT = Number(process.env.PORT || 3001);
+// Предпочтительный порт локального backend. Если он занят (например,
+// Docker-стеком или другим экземпляром PCHelper), подберём следующий свободный,
+// чтобы окно открывало именно свой сервер, а не чужой API.
+const DEFAULT_BACKEND_PORT = Number(process.env.PORT || 3001);
+let backendPort = DEFAULT_BACKEND_PORT;
+
+/**
+ * Проверяет, свободен ли порт на localhost.
+ *
+ * @param {number} port Порт для проверки.
+ * @returns {Promise<boolean>}
+ */
+function isPortFree(port) {
+  return new Promise((resolve) => {
+    const tester = net.createServer();
+    tester.once('error', () => resolve(false));
+    tester.once('listening', () => tester.close(() => resolve(true)));
+    tester.listen(port, '127.0.0.1');
+  });
+}
+
+/**
+ * Подбирает свободный порт, начиная с предпочтительного.
+ *
+ * @param {number} startPort Стартовый порт.
+ * @returns {Promise<number>}
+ */
+async function findFreePort(startPort) {
+  const lastPort = startPort + 50;
+  for (let port = startPort; port < lastPort; port += 1) {
+    if (await isPortFree(port)) return port;
+  }
+  throw new Error(`Не найден свободный порт в диапазоне ${startPort}–${lastPort - 1}`);
+}
 
 // Идентификатор приложения для панели задач Windows: без него
 // система группирует окно как Electron и берёт его иконку.
@@ -193,7 +227,7 @@ function startBackend() {
     env: {
       ...process.env,
       ...fileEnv,
-      PORT: String(BACKEND_PORT),
+      PORT: String(backendPort),
       SERVE_WEB: '1',
       ELECTRON_RUN_AS_NODE: '1',
     },
@@ -230,11 +264,20 @@ function stopBackend() {
  * @returns {Promise<void>}
  */
 async function createWindow() {
+  try {
+    backendPort = await findFreePort(DEFAULT_BACKEND_PORT);
+    console.log(`[desktop] порт backend: ${backendPort}`);
+  } catch (error) {
+    dialog.showErrorBox('Ошибка запуска PCHelper', error.message);
+    app.quit();
+    return;
+  }
+
   createSplash();
   startBackend();
 
   try {
-    await waitForServer(`http://127.0.0.1:${BACKEND_PORT}/api/v1/health`);
+    await waitForServer(`http://127.0.0.1:${backendPort}/api/v1/health`);
     setSplashStatus('Загружаем интерфейс…');
   } catch (error) {
     closeSplash();
@@ -264,7 +307,7 @@ async function createWindow() {
     },
   });
 
-  const appUrl = `http://127.0.0.1:${BACKEND_PORT}`;
+  const appUrl = `http://127.0.0.1:${backendPort}`;
 
   /**
    * Проверяет, относится ли адрес к локальному серверу.
