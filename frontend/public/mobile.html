@@ -30,6 +30,8 @@
         --radius: 12px;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
+      /* Атрибут hidden важнее авторских display:grid/flex у форм и карточек. */
+      [hidden] { display: none !important; }
       body {
         font-family: "Segoe UI", Roboto, Arial, sans-serif;
         background: var(--bg);
@@ -51,7 +53,7 @@
         display: flex; align-items: center; justify-content: space-between;
         gap: 10px; padding: 10px 16px;
       }
-      .brand-wrap { display: flex; align-items: center; gap: 10px; }
+      .brand-wrap { display: flex; align-items: center; gap: 10px; margin-right: auto; }
       .brand-mark {
         width: 38px; height: 38px;
         display: flex; align-items: center; justify-content: center; overflow: hidden;
@@ -489,20 +491,50 @@
       :root[data-theme="light"] .qty button { background: #fafafa; }
       :root[data-theme="light"] .error { background: #fdecea; border-color: #f5c6c2; }
       :root[data-theme="light"] .toast { background: rgba(17, 17, 17, 0.92); color: #fff; }
-      /* Новые разделы мобильного прототипа */
-      .more-grid { display: grid; gap: 10px; padding: 12px 0; }
+      /* Новые разделы мобильного прототипа: единые отступы 16 px
+         и аккуратные карточки, как на основных экранах. */
+      .more-grid { display: grid; gap: 10px; padding: 12px 16px 20px; }
       .more-card {
         display: flex; align-items: center; gap: 12px; padding: 14px;
         border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
         text-align: left; width: 100%;
       }
-      .more-card b { display: block; font-size: 15px; }
-      .more-card span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .more-card b { display: block; font-size: 15px; line-height: 1.3; }
+      .more-card > span:not(.more-ico) {
+        display: block; min-width: 0; color: var(--muted); font-size: 13px;
+        line-height: 1.35;
+      }
+      .more-card > span:not(.more-ico) span { display: block; margin-top: 2px; }
       .more-ico {
-        width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
-        background: var(--primary-soft); display: grid; place-items: center; font-size: 20px;
+        width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px;
+        background: var(--primary-soft); color: var(--primary);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 21px; line-height: 1; margin: 0;
       }
       .build-form { display: grid; gap: 10px; padding: 12px 0; }
+      /* Формы новых экранов не должны прилипать к краям телефона. */
+      #screen-login > .build-form,
+      #screen-checkout > .build-form,
+      #screen-builder > .build-form,
+      #screen-psu > .build-form { padding: 12px 16px; }
+      #screen-builder > .mobile-checks,
+      #screen-builder > .mobile-total { margin-left: 16px; margin-right: 16px; }
+      #screen-builder > #mobile-build-add {
+        width: calc(100% - 32px) !important; margin: 0 16px 20px;
+      }
+      #screen-psu > #mobile-psu-calc {
+        width: calc(100% - 32px) !important; margin: 0 16px;
+      }
+      #screen-diagnostics > .diag-list,
+      #screen-diagnostics > .diag-detail { margin-left: 16px; margin-right: 16px; }
+      #screen-diagnostics > .diag-detail { margin-bottom: 20px; }
+      #screen-admin > #admin-content,
+      #screen-orders > #mobile-orders { padding: 0 16px 20px; }
+      #screen-profile > #mobile-profile {
+        display: grid; gap: 10px; padding: 0 16px 20px;
+      }
+      #screen-profile > #mobile-profile > .build-form { padding: 0; }
+      #screen-profile > #mobile-profile .admin-actions { margin-top: 0; }
       .build-form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
       .build-form select {
         width: 100%; padding: 12px; border: 1px solid var(--border);
@@ -514,8 +546,29 @@
       .mobile-checks ul { margin: 6px 0 0 18px; }
       .mobile-total { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 16px; }
       .mobile-total b { font-size: 22px; color: var(--primary); }
-      .psu-output { padding: 14px; border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; background: var(--surface); }
+      .psu-output { padding: 14px; border: 1px solid var(--border); border-radius: 14px; margin: 12px 16px 20px; background: var(--surface); overflow: hidden; }
       .psu-output .big { display: block; font-size: 28px; font-weight: 700; color: var(--primary); margin: 4px 0; }
+      .psu-output .psu-list-title { font-size: 15px; margin: 14px 0 2px; }
+      .psu-output .psu-item {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+        gap: 10px; padding: 10px 0; border-top: 1px solid var(--border);
+      }
+      .psu-output .psu-item-name {
+        min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.3;
+      }
+      .psu-output .psu-item-name span {
+        display: block; margin-top: 2px; color: var(--faint);
+        font-size: 11px; font-weight: 400;
+      }
+      .psu-output .psu-item-side {
+        display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+      }
+      .psu-output .psu-item-side b { font-size: 13px; white-space: nowrap; }
+      .psu-output .psu-item-side .btn {
+        min-height: 40px; padding: 8px 10px; font-size: 12px; white-space: nowrap;
+      }
+      .psu-output .psu-note { color: var(--faint); font-size: 11px; line-height: 1.4; margin-top: 6px; }
+      .psu-output .error, .psu-output .empty { margin: 0; }
       .mobile-order { padding: 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--surface); }
       .mobile-order .row { display: flex; justify-content: space-between; gap: 10px; }
       .profile-card { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
@@ -1996,28 +2049,71 @@ npx @modelcontextprotocol/inspector</pre>
 
   /* ---------- Калькулятор БП ---------- */
 
+  /** Есть ли у процессора встроенная графика (как в backend и веб-версии). */
+  function hasIntegratedGraphics(product) {
+    const value = product?.data?.['встроенная_графика'];
+    if (typeof value === 'boolean') return value;
+    const text = String(value ?? '')
+      .trim()
+      .toLowerCase();
+    return !['', 'нет', 'false', '0', 'no', 'none', 'null', '—'].includes(text);
+  }
+
+  /**
+   * Перестраивает список видеокарт под выбранный процессор.
+   * Если у процессора нет встроенной графики, вариант «без видеокарты»
+   * недоступен — автоматически выбирается первая дискретная видеокарта.
+   */
+  function updateMobilePsuGpuOptions(preferFirstGpu = false) {
+    const products = state.allProducts || [];
+    const gpus = products.filter((product) => product.category === 'gpu');
+    const cpu = products.find((product) => product.id === el('mobile-psu-cpu').value);
+    const gpuSelect = el('mobile-psu-gpu');
+    const previous = gpuSelect.value;
+    const integrated = hasIntegratedGraphics(cpu);
+    const options = [];
+    if (integrated) {
+      options.push(
+        '<option value="">Без дискретной видеокарты (встроенная графика)</option>',
+      );
+    }
+    options.push(
+      ...gpus.map(
+        (product) =>
+          `<option value="${esc(product.id)}">${esc(product.name)} — ${money(product.price)}</option>`,
+      ),
+    );
+    gpuSelect.innerHTML = options.join('');
+    if (previous && [...gpuSelect.options].some((option) => option.value === previous)) {
+      gpuSelect.value = previous;
+    } else if ((preferFirstGpu || !integrated) && gpus[0]) {
+      gpuSelect.value = gpus[0].id;
+    } else {
+      gpuSelect.value = '';
+    }
+  }
+
   async function renderMobilePsu() {
     try {
       const products = await ensureAllProducts();
       const cpus = products.filter((product) => product.category === 'cpu');
       const gpus = products.filter((product) => product.category === 'gpu');
-      el('mobile-psu-cpu').innerHTML = cpus
+      const cpuSelect = el('mobile-psu-cpu');
+      const previousCpu = cpuSelect.value;
+      cpuSelect.innerHTML = cpus
         .map(
           (product) =>
             `<option value="${esc(product.id)}">${esc(product.name)} — ${money(product.price)}</option>`,
         )
         .join('');
-      el('mobile-psu-gpu').innerHTML =
-        '<option value="">Без дискретной видеокарты</option>' +
-        gpus
-          .map(
-            (product) =>
-              `<option value="${esc(product.id)}">${esc(product.name)} — ${money(product.price)}</option>`,
-          )
-          .join('');
+      if (previousCpu && cpus.some((product) => product.id === previousCpu)) {
+        cpuSelect.value = previousCpu;
+      } else if (cpus[0]) {
+        cpuSelect.value = cpus[0].id;
+      }
+      updateMobilePsuGpuOptions(!state.psuInitialized);
       if (!state.psuInitialized) {
         state.psuInitialized = true;
-        if (cpus[0]) el('mobile-psu-cpu').value = cpus[0].id;
         if (gpus[0]) el('mobile-psu-gpu').value = gpus[0].id;
         await calcMobilePsu();
       }
@@ -2034,6 +2130,12 @@ npx @modelcontextprotocol/inspector</pre>
       box.innerHTML = '<div class="empty">Выберите процессор.</div>';
       return;
     }
+    const cpuProduct = (state.allProducts || []).find((product) => product.id === cpu);
+    if (!gpu && !hasIntegratedGraphics(cpuProduct)) {
+      box.innerHTML =
+        '<div class="error">У выбранного процессора нет встроенной графики — выберите видеокарту.</div>';
+      return;
+    }
     box.innerHTML = '<div class="empty">Считаем…</div>';
     try {
       const params = new URLSearchParams({ cpu });
@@ -2046,17 +2148,21 @@ npx @modelcontextprotocol/inspector</pre>
         `<p class="small faint">${esc(data.cpu.name)} (${Number(data.cpu.tdp)} Вт)` +
         (data.gpu ? ` + ${esc(data.gpu.name)} (${Number(data.gpu.tdp)} Вт)` : '') +
         `, запас ${Number(data.recommendation.reservePercent)}%.</p>` +
-        '<h3>Подходящие блоки питания</h3>' +
+        '<h3 class="psu-list-title">Подходящие блоки питания</h3>' +
         (data.items?.length
-          ? data.items
+          ? '<div class="psu-list">' +
+            data.items
               .map(
                 (item) =>
-                  '<div class="profile-row"><span>' +
-                  `${esc(item.name)} — ${Number(item.watts)} Вт</span>` +
-                  `<span><b>${money(item.price)}</b> ` +
-                  `<button class="btn btn-sm" data-add="${esc(item.id)}" type="button">В корзину</button></span></div>`,
+                  '<div class="psu-item">' +
+                  `<div class="psu-item-name">${esc(item.name)}<span>${Number(item.watts)} Вт</span></div>` +
+                  '<div class="psu-item-side">' +
+                  `<b>${money(item.price)}</b>` +
+                  `<button class="btn btn-sm" data-add="${esc(item.id)}" type="button">В корзину</button>` +
+                  '</div></div>',
               )
-              .join('')
+              .join('') +
+            '</div>'
           : '<div class="empty">Подходящих блоков нет.</div>');
     } catch (error) {
       box.innerHTML = `<div class="error">${esc(error.message)}</div>`;
@@ -2621,6 +2727,14 @@ npx @modelcontextprotocol/inspector</pre>
   el('checkout-delivery').addEventListener('change', updateCheckoutDelivery);
 
   document.addEventListener('change', (event) => {
+    // При смене процессора пересобираем список видеокарт: вариант
+    // «без дискретной видеокарты» доступен только при наличии встроенной графики.
+    if (event.target.id === 'mobile-psu-cpu') {
+      updateMobilePsuGpuOptions(false);
+      el('mobile-psu-result').innerHTML =
+        'Нажмите «Рассчитать», чтобы подобрать блок питания.';
+      return;
+    }
     const select = event.target.closest('[data-mobile-build]');
     if (select) {
       state.builder[select.dataset.mobileBuild] = select.value;
