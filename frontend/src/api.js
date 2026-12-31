@@ -15,7 +15,7 @@ const BASE = (import.meta.env.VITE_API_URL || '/api/v1').replace(/\/+$/, '');
  * @param {number} timeoutMs Тайм-аут запроса.
  * @returns {Promise<object>}
  */
-async function request(path, timeoutMs = 8000) {
+async function request(path, timeoutMs = 20000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -50,6 +50,16 @@ function query(params) {
 export const getCategories = () => request('/categories');
 
 export const getProducts = (params = {}) => request(`/products${query(params)}`);
+
+/**
+ * Рекомендации «с этим товаром часто покупают».
+ *
+ * @param {string[]} ids Товары в корзине.
+ * @param {number} [limit] Сколько вернуть.
+ * @returns {Promise<{items: object[], total: number}>}
+ */
+export const getRecommendations = (ids, limit = 4) =>
+  request(`/recommendations?ids=${encodeURIComponent(ids.join(','))}&limit=${limit}`);
 
 export const getProduct = (id) => request(`/products/${encodeURIComponent(id)}`);
 

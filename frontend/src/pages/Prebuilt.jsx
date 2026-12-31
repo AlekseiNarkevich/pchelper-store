@@ -1,7 +1,15 @@
+/**
+ * PCHelper — Готовые сборки: состав, итоговая цена и остаток.
+ * Сборка добавляется в корзину одной позицией, а не набором деталей.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { getPrebuilt, money } from '../api.js';
+import { useAutoRefresh } from '../useAutoRefresh.js';
+import { plural } from '../utils/plural.js';
+import ImageWithStatus from '../components/ImageWithStatus.jsx';
 import { addToCart } from '../cart.js';
 import React from 'react';
 
@@ -17,6 +25,7 @@ export default function Prebuilt() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
+  // Сборки приходят с составом и остатком; цена считается на сервере.
   useEffect(() => {
     let alive = true;
     getPrebuilt()
@@ -34,8 +43,25 @@ export default function Prebuilt() {
     };
   }, []);
 
+  // Остатки готовых ПК могли измениться после заказа или правки админа.
+  useAutoRefresh(() => {
+    getPrebuilt()
+      .then((data) => setItems(data.items))
+      .catch(() => {});
+  });
   function add(build) {
-    addToCart({ id: `prebuilt:${build.id}`, name: build.name, price: build.price });
+    if (Number(build.stock ?? 0) <= 0) {
+      setNotice('Этой сборки нет на складе');
+      return;
+    }
+    const added = addToCart({
+      id: `prebuilt:${build.id}`,
+      name: build.name,
+      price: build.price,
+      imageUrl: build.imageUrl,
+      stock: Number(build.stock ?? 0),
+    });
+    if (!added) return;
     setNotice(`Сборка «${build.name}» добавлена в корзину`);
     setTimeout(() => setNotice(''), 2500);
   }
@@ -53,16 +79,24 @@ export default function Prebuilt() {
             Готовые сборки
           </div>
           <div className="sub">
-            {items.length} конфигурации под разные задачи, цены в белорусских рублях
+            {items.length}{' '}
+            {plural(items.length, 'конфигурация', 'конфигурации', 'конфигураций')} под
+            разные задачи
           </div>
         </div>
-        <Link className="btn btn-secondary" to="/catalog">
+        <Link className="btn btn-secondary" to="/builder">
           Собрать самому
         </Link>
       </div>
 
       {notice && <div className="state">{notice}</div>}
       {error && <div className="state error">Не удалось загрузить сборки: {error}</div>}
+
+      {loading && (
+        <div className="state" role="status">
+          Загружаем готовые сборки…
+        </div>
+      )}
 
       {loading && (
         <div className="product-grid">
@@ -77,11 +111,7 @@ export default function Prebuilt() {
           {items.map((build) => (
             <article className="product-card" key={build.id}>
               <div className="photo">
-                {build.imageUrl ? (
-                  <img alt={build.name} loading="lazy" src={build.imageUrl} />
-                ) : (
-                  <span>фото</span>
-                )}
+                <ImageWithStatus alt={build.name} loading="lazy" src={build.imageUrl} />
               </div>
               <div className="name">{build.name}</div>
               <div className="vendor">{build.task}</div>
@@ -92,10 +122,22 @@ export default function Prebuilt() {
                   </li>
                 ))}
               </ul>
+              <div
+                className={`stock-line${Number(build.stock ?? 0) <= 0 ? ' is-out' : ''}`}
+              >
+                {Number(build.stock ?? 0) > 0
+                  ? `В наличии: ${build.stock}`
+                  : 'Нет в наличии'}
+              </div>
               <div className="bottom">
                 <div className="price">{money(build.price)}</div>
-                <button className="btn btn-sm" onClick={() => add(build)} type="button">
-                  В корзину
+                <button
+                  className="btn btn-sm"
+                  disabled={Number(build.stock ?? 0) <= 0}
+                  onClick={() => add(build)}
+                  type="button"
+                >
+                  {Number(build.stock ?? 0) > 0 ? 'В корзину' : 'Нет в наличии'}
                 </button>
               </div>
             </article>

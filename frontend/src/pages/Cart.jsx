@@ -1,25 +1,58 @@
+/**
+ * PCHelper — Корзина: позиции из localStorage и Supabase, изменение
+ * количества, удаление, итоговая сумма и переход к оформлению.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { money } from '../api.js';
+import { getRecommendations, money } from '../api.js';
+import { readAuth } from '../auth.js';
+import ImageWithStatus from '../components/ImageWithStatus.jsx';
+import ProductCard from '../components/ProductCard.jsx';
 import { onCartChange, readCart, removeItem, setQty } from '../cart.js';
+import { plural } from '../utils/plural.js';
 import React from 'react';
 
 /**
- * Корзина — демонстрационная: позиции хранятся в localStorage.
- *
- * Серверная корзина и оформление заказа входят в курсовую 4 курса.
- * Здесь важно показать сценарий: товар выбран, количество меняется,
- * сумма пересчитывается.
+ * Корзина: локальная копия для мгновенного отображения, а изменения
+ * сразу уходят в серверную корзину Supabase.
  */
 export default function Cart() {
   const [items, setItems] = useState(readCart);
-  const [notice, setNotice] = useState('');
+  const [recommendations, setRecommendations] = useState([]);
+  const user = readAuth().user;
 
+  // Подписка нужна, чтобы корзина обновилась после синхронизации с сервером.
   useEffect(() => onCartChange(() => setItems(readCart())), []);
 
   const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const units = items.reduce((sum, item) => sum + item.qty, 0);
+  const idsKey = items
+    .map((item) => item.id)
+    .sort()
+    .join(',');
 
+  // Рекомендации пересчитываются при изменении состава корзины.
+  useEffect(() => {
+    if (!idsKey) {
+      setRecommendations([]);
+      return undefined;
+    }
+    let alive = true;
+    getRecommendations(idsKey.split(','), 4)
+      .then((data) => {
+        if (alive) setRecommendations(data.items);
+      })
+      .catch(() => {
+        if (alive) setRecommendations([]);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [idsKey]);
+
+  // Количество ограничено остатком; ноль удаляет позицию.
   function changeQty(id, delta) {
     const item = items.find((entry) => entry.id === id);
     if (!item) return;
@@ -57,8 +90,8 @@ export default function Cart() {
             Корзина
           </div>
           <div className="sub">
-            {items.length} позиций, {items.reduce((sum, item) => sum + item.qty, 0)}{' '}
-            единиц товара
+            {items.length} {plural(items.length, 'позиция', 'позиции', 'позиций')},{' '}
+            {units} {plural(units, 'единица', 'единицы', 'единиц')} товара
           </div>
         </div>
         <button
@@ -72,17 +105,42 @@ export default function Cart() {
         </button>
       </div>
 
-      {notice && <div className="state">{notice}</div>}
+      {!user && (
+        <div className="cart-guest">
+          <div>
+            <strong>Вы не вошли в аккаунт</strong>
+            <div className="small faint">
+              Корзина сохранится в этом сеансе. Чтобы оформить заказ и получать письма о
+              статусе, войдите или зарегистрируйтесь.
+            </div>
+          </div>
+          <div className="cart-guest-actions">
+            <Link
+              className="btn btn-secondary"
+              state={{ from: { pathname: '/checkout' } }}
+              to="/login"
+            >
+              Войти
+            </Link>
+            <Link
+              className="btn"
+              state={{ from: { pathname: '/checkout' } }}
+              to="/register"
+            >
+              Регистрация
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div className="cart-page">
         {items.map((item) => (
           <div className="cart-row" key={item.id}>
             <div className="thumb">
-              {item.imageUrl ? (
-                <img alt={item.name} src={item.imageUrl} />
-              ) : (
-                <span>фото</span>
-              )}
+              <ImageWithStatus
+                alt={item.name}
+                src={item.imageUrl || '/placeholder.jpg'}
+              />
             </div>
             <div className="cart-name">
               <Link
@@ -105,6 +163,7 @@ export default function Cart() {
               <span>{item.qty}</span>
               <button
                 aria-label="Увеличить количество"
+                disabled={item.stock != null && item.qty >= item.stock}
                 onClick={() => changeQty(item.id, 1)}
                 type="button"
               >
@@ -128,18 +187,26 @@ export default function Cart() {
           <span>{money(total)}</span>
         </div>
         <div className="cart-checkout">
-          <button
-            className="btn"
-            onClick={() => setNotice('Оформление заказа появится в следующей версии')}
-            type="button"
-          >
+          <Link className="btn" to="/checkout">
             Оформить заказ
-          </button>
-          <span className="small faint">
-            Оформление и оплата — следующий этап курсовой работы
-          </span>
+          </Link>
+          <Link className="btn btn-secondary" to="/catalog">
+            Продолжить покупки
+          </Link>
+          <span className="small faint">Доставка и оплата — на следующем шаге</span>
         </div>
       </div>
+
+      {recommendations.length > 0 && (
+        <section className="cart-recommendations">
+          <div className="h3">Рекомендуем</div>
+          <div className="cart-recommendations-grid">
+            {recommendations.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

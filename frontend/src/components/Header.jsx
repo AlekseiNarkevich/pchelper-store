@@ -1,8 +1,13 @@
+/**
+ * PCHelper — Шапка сайта: логотип, основная навигация, поиск
+ * с подсказками, счётчик корзины и вход/выход.
+ */
+
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 import { getProducts, money } from '../api.js';
-import { cartCount, onCartChange } from '../cart.js';
+import { cartCount, clearLocalCart, onCartChange } from '../cart.js';
 import { logout, onAuthChange, readAuth } from '../auth.js';
 import React from 'react';
 
@@ -20,6 +25,7 @@ export default function Header() {
   const [preview, setPreview] = useState([]);
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => onCartChange(() => setCount(cartCount())), []);
   useEffect(() => onAuthChange(() => setUser(readAuth().user)), []);
@@ -69,16 +75,7 @@ export default function Header() {
       <div className="container header-inner">
         <Link className="brand" to="/">
           <span className="brand-mark">
-            <picture>
-              <source srcSet="/logo-icon.webp" type="image/webp" />
-              <img
-                alt=""
-                aria-hidden="true"
-                width="38"
-                height="38"
-                src="/logo-icon.jpg"
-              />
-            </picture>
+            <img alt="" aria-hidden="true" src="/logo-icon.jpg" />
           </span>
           <span>
             <span className="brand-name">PCHelper</span>
@@ -109,9 +106,21 @@ export default function Header() {
           </NavLink>
           <NavLink
             className={({ isActive }) => `nav-pill${isActive ? ' is-active' : ''}`}
+            to="/builder"
+          >
+            Конфигуратор
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => `nav-pill${isActive ? ' is-active' : ''}`}
             to="/psu"
           >
             Калькулятор БП
+          </NavLink>
+          <NavLink
+            className={({ isActive }) => `nav-pill${isActive ? ' is-active' : ''}`}
+            to="/diagnostics"
+          >
+            Диагностика
           </NavLink>
         </nav>
 
@@ -133,6 +142,22 @@ export default function Header() {
                 type="search"
                 value={term}
               />
+              {term && (
+                // Свой крестик в конце поля: системный в Chrome стоит
+                // не там, где ожидает пользователь.
+                <button
+                  aria-label="Очистить поиск"
+                  className="search-clear"
+                  onClick={() => {
+                    setTerm('');
+                    setPreview([]);
+                    setOpen(false);
+                  }}
+                  type="button"
+                >
+                  ×
+                </button>
+              )}
             </form>
             {open && preview.length > 0 && (
               <div className="search-drop">
@@ -162,13 +187,24 @@ export default function Header() {
 
           {user ? (
             <>
-              <Link className="nav-pill" to="/profile">
-                {user.name || user.email}
-              </Link>
+              {/* Администратору не нужен личный профиль: он работает в админке.
+                  На самой админке ссылка тоже скрыта, чтобы не дублировать раздел. */}
+              {user.role === 'admin' ? (
+                location.pathname !== '/admin' && (
+                  <Link className="nav-pill" to="/admin">
+                    Админка
+                  </Link>
+                )
+              ) : (
+                <Link className="nav-pill" to="/profile">
+                  {user.name || user.email}
+                </Link>
+              )}
               <button
-                className="link-button"
+                className="nav-pill"
                 onClick={async () => {
                   await logout();
+                  clearLocalCart();
                   navigate('/');
                 }}
                 type="button"
@@ -183,7 +219,7 @@ export default function Header() {
           )}
 
           <Link className="icon-btn" to="/cart">
-            🛒 <span className="badge">{count}</span>
+            🛒 {count > 0 && <span className="badge">{count}</span>}
             <span className="visually-hidden">Корзина</span>
           </Link>
         </div>

@@ -1,17 +1,29 @@
-import React from 'react';
-import { useEffect, useState } from 'react';
+/**
+ * PCHelper — Вход и регистрация: одна форма с двумя режимами,
+ * проверка полей и переход в личный кабинет после успеха.
+ */
+
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 import { login, readAuth, register } from '../auth.js';
+import { mergeCartWithServer } from '../cart.js';
 
 /**
- * Страница входа и регистрации (ЛР8).
+ * Страница входа и регистрации.
+ *
+ * При регистрации сразу запрашиваются имя, телефон и адрес доставки:
+ * они сохраняются в профиле Supabase и подставляются при оформлении заказа.
  */
-export default function Login() {
-  const [mode, setMode] = useState('login');
-  const [email, setEmail] = useState('demo@pchelper.by');
-  const [password, setPassword] = useState('demo1234');
+export default function Login({ initialMode = 'login' }) {
+  // Одна форма для входа и регистрации; маршрут /register открывает второй режим.
+  const [mode, setMode] = useState(initialMode);
+  // Поля намеренно пустые: пароль и почту пользователь вводит сам.
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -21,8 +33,9 @@ export default function Login() {
 
   // Авторизованному пользователю не показываем форму входа (дефект LR9-03).
   useEffect(() => {
-    if (readAuth().accessToken) {
-      navigate(from, { replace: true });
+    const auth = readAuth();
+    if (auth.accessToken) {
+      navigate(auth.user?.role === 'admin' ? '/admin' : from, { replace: true });
     }
   }, [from, navigate]);
 
@@ -31,12 +44,15 @@ export default function Login() {
     setError('');
     setLoading(true);
     try {
-      if (mode === 'register') {
-        await register({ email, password, name });
-      } else {
-        await login({ email, password });
-      }
-      navigate(from, { replace: true });
+      const result =
+        mode === 'register'
+          ? await register({ email, password, name, phone, address })
+          : await login({ email, password });
+
+      void mergeCartWithServer();
+      navigate(result.user.role === 'admin' ? '/admin' : from, {
+        replace: true,
+      });
     } catch (reason) {
       setError(reason.message);
     } finally {
@@ -45,8 +61,13 @@ export default function Login() {
   }
 
   function switchMode() {
-    setMode((current) => (current === 'login' ? 'register' : 'login'));
+    const next = mode === 'login' ? 'register' : 'login';
+    setMode(next);
     setError('');
+    // При смене режима поля очищаются: так в регистрацию не попадает
+    // пароль от другого аккаунта и наоборот.
+    setEmail('');
+    setPassword('');
   }
 
   return (
@@ -56,8 +77,15 @@ export default function Login() {
         <p className="muted">
           {mode === 'login'
             ? 'Войдите, чтобы сохранять сборки и оформлять заказы.'
-            : 'Создайте аккаунт для оформления заказов.'}
+            : 'Создайте аккаунт: имя, телефон и адрес сохранятся в профиле.'}
         </p>
+
+        {mode === 'register' && (
+          <p className="auth-note">
+            Обязательны имя, электронная почта и пароль. Телефон и адрес доставки можно
+            указать позже в личном кабинете.
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="auth-form">
           {mode === 'register' && (
@@ -68,6 +96,7 @@ export default function Login() {
                 name="name"
                 onChange={(event) => setName(event.target.value)}
                 placeholder="Как к вам обращаться"
+                required
                 type="text"
                 value={name}
               />
@@ -101,6 +130,34 @@ export default function Login() {
             />
           </label>
 
+          {mode === 'register' && (
+            <>
+              <label className="field">
+                <span>Телефон (необязательно)</span>
+                <input
+                  autoComplete="tel"
+                  name="phone"
+                  onChange={(event) => setPhone(event.target.value)}
+                  placeholder="+375 29 000-00-00"
+                  type="tel"
+                  value={phone}
+                />
+              </label>
+
+              <label className="field">
+                <span>Адрес доставки (необязательно)</span>
+                <input
+                  autoComplete="street-address"
+                  name="address"
+                  onChange={(event) => setAddress(event.target.value)}
+                  placeholder="Минск, ул. Примерная, 1"
+                  type="text"
+                  value={address}
+                />
+              </label>
+            </>
+          )}
+
           {error && (
             <div className="state error" role="alert">
               {error}
@@ -119,13 +176,7 @@ export default function Login() {
           </button>
         </p>
 
-        {mode === 'login' && (
-          <p className="auth-hint">
-            Демо-доступ: <code>demo@pchelper.by</code> / <code>demo1234</code>
-          </p>
-        )}
-
-        <p>
+        <p className="auth-back">
           <Link to="/">← Вернуться в каталог</Link>
         </p>
       </div>

@@ -24,7 +24,8 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --container: 1140px;
+  /* Ширина контента: на 2K поля около 80 px, на ноутбуке — вся ширина. */
+  --container: 2400px;
   --gutter: 12px;
 }
 
@@ -150,6 +151,57 @@ select {
   padding: 0 var(--space-5);
 }
 
+/* Картинки товаров: показываем состояние загрузки, а не пустое место. */
+.image-status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.image-status img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.image-status.is-loaded img {
+  opacity: 1;
+}
+
+.image-status.is-loading img,
+.image-status.is-error img {
+  visibility: hidden;
+}
+
+.image-status-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: var(--text-faint, #788);
+  font-size: 12px;
+  text-align: center;
+}
+
+.product-hero .photo-box .image-status {
+  min-height: 280px;
+}
+
+.product-hero .photo-box .image-status img {
+  max-width: 100%;
+  max-height: 380px;
+  width: auto;
+  height: auto;
+}
+
 /* ============================== шапка =================================== */
 
 .site-header {
@@ -212,6 +264,13 @@ select {
   border-radius: var(--radius-sm);
   padding: 8px 16px;
   font-size: 14px;
+}
+
+/* Кнопка «Выйти» выглядит как такая же пилюля, как ссылки в шапке. */
+button.nav-pill {
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
 }
 
 .nav-pill.is-active {
@@ -341,6 +400,14 @@ select {
   background: var(--primary-hover);
 }
 
+.btn:disabled,
+.btn:disabled:hover {
+  border-color: #c7ccd4;
+  background: #c7ccd4;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
 .btn-secondary {
   background: var(--surface);
   color: var(--text-muted);
@@ -404,7 +471,11 @@ select {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
-  padding-bottom: var(--space-6);
+}
+
+.feature-skeleton {
+  min-height: 128px;
+  border-radius: var(--radius-lg, 14px);
 }
 
 .feature {

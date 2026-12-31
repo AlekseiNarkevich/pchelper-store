@@ -1,8 +1,16 @@
+/**
+ * PCHelper — Главная витрина: категории комплектующих, недорогие
+ * товары и готовые сборки. Данные приходят из каталога и Supabase.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { getCategories, getPrebuilt, getProducts, money } from '../api.js';
+import ImageWithStatus from '../components/ImageWithStatus.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import { useAutoRefresh } from '../useAutoRefresh.js';
+import { plural } from '../utils/plural.js';
 import React from 'react';
 
 /**
@@ -20,20 +28,21 @@ export default function Home() {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
+    // Три независимых запроса идут параллельно: категории, товары, сборки.
     let alive = true;
     setLoading(true);
     setError('');
 
     Promise.all([
       getCategories(),
-      getProducts({ limit: 6, sort: 'price_asc' }),
+      getProducts({ limit: 8, sort: 'price_asc' }),
       getPrebuilt(),
     ])
       .then(([categoryData, productData, prebuiltData]) => {
         if (!alive) return;
         setCategories(categoryData.items);
         setProducts(productData.items);
-        setPrebuilt(prebuiltData.items.slice(0, 3));
+        setPrebuilt(prebuiltData.items.slice(0, 4));
       })
       .catch((reason) => {
         if (alive) setError(reason.message);
@@ -47,6 +56,21 @@ export default function Home() {
     };
   }, []);
 
+  // Тихо обновляем витрину после изменений в админке и при возврате
+  // в окно: скелетоны и уже загруженный экран не мигают.
+  useAutoRefresh(() => {
+    Promise.all([
+      getCategories(),
+      getProducts({ limit: 8, sort: 'price_asc' }),
+      getPrebuilt(),
+    ])
+      .then(([categoryData, productData, prebuiltData]) => {
+        setCategories(categoryData.items);
+        setProducts(productData.items);
+        setPrebuilt(prebuiltData.items.slice(0, 4));
+      })
+      .catch(() => {});
+  });
   function handleAdded(product) {
     setNotice(`«${product.name}» добавлен в корзину`);
     setTimeout(() => setNotice(''), 2500);
@@ -54,22 +78,34 @@ export default function Home() {
 
   return (
     <div className="container">
+      {/* Hero в стиле демо-страницы: слева заголовок и кнопки,
+          справа градиентная карточка с возможностями приложения. */}
       <section className="hero">
-        <div className="h1">PCHelper — помощник ПК-энтузиасту</div>
-        <p>
-          Комплектующие, готовые сборки и расчёт мощности блока питания. Цены в
-          белорусских рублях, характеристики — из базы магазина.
-        </p>
-        <div
-          style={{ marginTop: 18, display: 'flex', gap: 10, justifyContent: 'center' }}
-        >
-          <Link className="btn" to="/catalog">
-            Перейти в каталог
-          </Link>
-          <Link className="btn btn-secondary" to="/prebuilt">
-            Готовые сборки
-          </Link>
+        <div className="hero-copy">
+          <h1 className="h1">Помощник ПК-энтузиасту</h1>
+          <p>
+            Комплектующие, готовые сборки и подбор блока питания. Цены в белорусских
+            рублях, характеристики — из каталога магазина.
+          </p>
+          <div className="hero-actions">
+            <Link className="btn" to="/catalog">
+              Перейти в каталог
+            </Link>
+            <Link className="btn btn-secondary" to="/prebuilt">
+              Готовые сборки
+            </Link>
+          </div>
         </div>
+        <aside className="hero-card" aria-label="Возможности приложения">
+          <b>Что можно проверить</b>
+          <ul>
+            <li>каталог и фильтры;</li>
+            <li>карточку товара и отзывы;</li>
+            <li>корзину и пересчёт суммы;</li>
+            <li>конфигуратор и калькулятор БП;</li>
+            <li>диагностику и админ-панель.</li>
+          </ul>
+        </aside>
       </section>
 
       {notice && <div className="state">{notice}</div>}
@@ -87,31 +123,48 @@ export default function Home() {
         </div>
       )}
 
+      {loading && (
+        <div className="state" role="status">
+          Загружаем данные магазина…
+        </div>
+      )}
+
       <section className="section">
-        <div className="h2" style={{ marginBottom: 14 }}>
-          Категории
+        <div className="section-head">
+          <h2 className="h2">Категории</h2>
+          <span className="small faint">
+            {categories.length ? `${categories.length} разделов` : ''}
+          </span>
         </div>
-        <div className="feature-grid">
-          {categories.map((category) => (
-            <Link className="feature" key={category.id} to={`/catalog/${category.id}`}>
-              <div className="h3">{category.name}</div>
-              <p>{category.description}</p>
-              <div className="small faint">{category.count} товаров</div>
-            </Link>
-          ))}
-        </div>
+        {loading ? (
+          <div className="feature-grid" aria-label="Загрузка категорий">
+            {Array.from({ length: 8 }, (_, index) => (
+              <div className="skeleton feature-skeleton" key={index} />
+            ))}
+          </div>
+        ) : (
+          <div className="feature-grid">
+            {categories.map((category) => (
+              <Link
+                className="feature"
+                key={category.id}
+                to={`/catalog/${category.id}`}
+              >
+                <div className="h3">{category.name}</div>
+                <p>{category.description}</p>
+                <div className="small faint">
+                  {category.count}{' '}
+                  {plural(category.count, 'товар', 'товара', 'товаров')}
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="section">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'baseline',
-            justifyContent: 'space-between',
-            marginBottom: 14,
-          }}
-        >
-          <div className="h2">Недорогие комплектующие</div>
+        <div className="section-head">
+          <h2 className="h2">Недорогие комплектующие</h2>
           <Link className="small" to="/catalog">
             Весь каталог →
           </Link>
@@ -132,15 +185,8 @@ export default function Home() {
       </section>
 
       <section className="section" id="prebuilt">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'baseline',
-            justifyContent: 'space-between',
-            marginBottom: 14,
-          }}
-        >
-          <div className="h2">Готовые сборки</div>
+        <div className="section-head">
+          <h2 className="h2">Готовые сборки</h2>
           <Link className="small" to="/prebuilt">
             Все сборки →
           </Link>
@@ -152,16 +198,11 @@ export default function Home() {
             {prebuilt.map((build) => (
               <article className="product-card" key={build.id}>
                 <div className="photo">
-                  {build.imageUrl ? (
-                    <img
-                      alt={build.name}
-                      loading="lazy"
-                      decoding="async"
-                      src={build.imageUrl}
-                    />
-                  ) : (
-                    <span>фото</span>
-                  )}
+                  <ImageWithStatus
+                    alt={build.name}
+                    loading="lazy"
+                    src={build.imageUrl}
+                  />
                 </div>
                 <div className="name">{build.name}</div>
                 <div className="vendor">{build.task}</div>
@@ -179,31 +220,6 @@ export default function Home() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* ЛР8, п. 7.3: рекомендации по подключению ИИ-агента через MCP. */}
-      <section className="section">
-        <div className="mcp-panel">
-          <div className="h2">ИИ-подбор через MCP</div>
-          <p>
-            Агент может собрать ПК по бюджету, проверить совместимость, положить детали
-            в корзину и оформить заказ. Работает через MCP-сервер PCHelper и те же
-            правила, что и витрина.
-          </p>
-          <ol className="mcp-steps">
-            <li>Запустите MCP-сервер в режиме HTTP на порту 8080.</li>
-            <li>
-              Подключите Claude Desktop, Cursor или MCP Inspector к адресу
-              <code> http://127.0.0.1:8080/mcp</code>.
-            </li>
-            <li>Напишите агенту: «Собери игровой ПК до 4000 BYN».</li>
-          </ol>
-          <details>
-            <summary>Команды запуска и проверки</summary>
-            <pre className="mcp-code">{`python server.py --http --port 8080
-npx @modelcontextprotocol/inspector`}</pre>
-          </details>
-        </div>
       </section>
     </div>
   );
