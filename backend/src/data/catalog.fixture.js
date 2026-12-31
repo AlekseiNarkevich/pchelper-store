@@ -21,8 +21,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Intel Core i3-12100F',
     price: 255,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/b26b064ce54a5399f882baa73121ef4a.webp',
+    imageUrl: '/images/products/b26b064ce54a5399f882baa73121ef4a.webp',
     description: 'Настольные процессоры AMD и Intel',
     specs: [
       {
@@ -62,8 +61,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'AMD Ryzen 7 9800X3D',
     price: 1380,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/bb740cbfb0e4eb06ddc7c49fb10d7897.webp',
+    imageUrl: '/images/products/bb740cbfb0e4eb06ddc7c49fb10d7897.webp',
     description: 'Настольные процессоры AMD и Intel',
     specs: [
       {
@@ -103,8 +101,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'ASRock B450 Pro4 R2.0',
     price: 288,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/3c4660988bc9ea1b4e925efeda8b4ca9.webp',
+    imageUrl: '/images/products/3c4660988bc9ea1b4e925efeda8b4ca9.webp',
     description: 'Платы для платформ AM5 и LGA1700',
     specs: [
       {
@@ -148,8 +145,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'MSI MAG X870E Tomahawk WiFi',
     price: 1172,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/fbb57132b8e015aeda9bc7e3dd602971.webp',
+    imageUrl: '/images/products/fbb57132b8e015aeda9bc7e3dd602971.webp',
     description: 'Платы для платформ AM5 и LGA1700',
     specs: [
       {
@@ -193,8 +189,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Team T-Create Expert OC10L 2x8GB DDR4 3200MHz',
     price: 529,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/8b852c4e12d532030b5c6e47fad9d274.webp',
+    imageUrl: '/images/products/8b852c4e12d532030b5c6e47fad9d274.webp',
     description: 'Модули DDR4 и DDR5',
     specs: [
       {
@@ -226,8 +221,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Kingston FURY Beast 2x32GB DDR5 6000MHz',
     price: 2579,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/4f0da416ceff32e2e8df64490354c9a8.webp',
+    imageUrl: '/images/products/4f0da416ceff32e2e8df64490354c9a8.webp',
     description: 'Модули DDR4 и DDR5',
     specs: [
       {
@@ -259,8 +253,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Gigabyte GeForce RTX 5060 Eagle OC 8G',
     price: 1123,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/3127e5982c359e254ce95bb9cfb8206a.webp',
+    imageUrl: '/images/products/3127e5982c359e254ce95bb9cfb8206a.webp',
     description: 'Графические ускорители NVIDIA и AMD',
     specs: [
       {
@@ -296,8 +289,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Palit GeForce RTX 5090 GameRock OC',
     price: 10764,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/0c4b5c9083e109d7f44162269f37565d.webp',
+    imageUrl: '/images/products/0c4b5c9083e109d7f44162269f37565d.webp',
     description: 'Графические ускорители NVIDIA и AMD',
     specs: [
       {
@@ -333,8 +325,7 @@ export const FIXTURE_PRODUCTS = [
     name: '1stPlayer FK 600W',
     price: 96,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/aa3e88f1330fb89359c8b4bcad1dd8e0.webp',
+    imageUrl: '/images/products/aa3e88f1330fb89359c8b4bcad1dd8e0.webp',
     description: 'Блоки питания от 450 до 1000 Вт',
     specs: [
       {
@@ -378,8 +369,7 @@ export const FIXTURE_PRODUCTS = [
     name: '1stPlayer NGDP Platinum 1000W',
     price: 491,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/fb6619b5deeab04b923107684b62bcd8.webp',
+    imageUrl: '/images/products/fb6619b5deeab04b923107684b62bcd8.webp',
     description: 'Блоки питания от 450 до 1000 Вт',
     specs: [
       {
@@ -427,8 +417,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'WD Blue 1TB HDD',
     price: 235,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/54f13eae17dc924637364685b6cbfb3f.webp',
+    imageUrl: '/images/products/54f13eae17dc924637364685b6cbfb3f.webp',
     description: 'NVMe и SATA SSD',
     specs: [
       {
@@ -464,8 +453,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'A-Data XPG MARS 980 Storm 2TB',
     price: 1180,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/5a253bda999728a1233ac696e7fb0026.webp',
+    imageUrl: '/images/products/5a253bda999728a1233ac696e7fb0026.webp',
     description: 'NVMe и SATA SSD',
     specs: [
       {
@@ -501,8 +489,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'DeepCool CH360',
     price: 118,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/fb34bbdde57a6ff146d94da38f80489e.webp',
+    imageUrl: '/images/products/fb34bbdde57a6ff146d94da38f80489e.webp',
     description: 'Корпуса форматов ATX и mATX',
     specs: [
       {
@@ -538,8 +525,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Lian Li Lancool III',
     price: 465,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/e9572b974bae33aea20c4d4b28ebf949.webp',
+    imageUrl: '/images/products/e9572b974bae33aea20c4d4b28ebf949.webp',
     description: 'Корпуса форматов ATX и mATX',
     specs: [
       {
@@ -575,8 +561,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'ID-Cooling SE-214-XT ARGB',
     price: 43,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/b4871c4e80a2c2ff0ec88a2d5db13848.webp',
+    imageUrl: '/images/products/b4871c4e80a2c2ff0ec88a2d5db13848.webp',
     description: 'Воздушные кулеры и жидкостные системы',
     specs: [
       {
@@ -608,8 +593,7 @@ export const FIXTURE_PRODUCTS = [
     name: 'Thermalright Frozen Warframe Pro 360',
     price: 330,
     currency: 'BYN',
-    imageUrl:
-      '/images/products/cc554430923fb5ff0737c1ae9f383089.webp',
+    imageUrl: '/images/products/cc554430923fb5ff0737c1ae9f383089.webp',
     description: 'Воздушные кулеры и жидкостные системы',
     specs: [
       {
@@ -643,8 +627,7 @@ export const FIXTURE_PREBUILT = [
     task: 'Офис, учёба, веб-сёрфинг',
     price: 2025,
     currency: 'BYN',
-    imageUrl:
-      '/images/prebuilt/office-pc.jpg',
+    imageUrl: '/images/prebuilt/office-pc.jpg',
     components: [
       {
         category: 'cpu',
@@ -695,8 +678,7 @@ export const FIXTURE_PREBUILT = [
     task: 'Минимально комфортный гейминг 1080p',
     price: 3307,
     currency: 'BYN',
-    imageUrl:
-      '/images/prebuilt/gaming-airface.png',
+    imageUrl: '/images/prebuilt/gaming-airface.png',
     components: [
       {
         category: 'cpu',
@@ -747,8 +729,7 @@ export const FIXTURE_PREBUILT = [
     task: 'Топ-жир гейминг 2160p',
     price: 18916,
     currency: 'BYN',
-    imageUrl:
-      '/images/prebuilt/gaming-2160.jpg',
+    imageUrl: '/images/prebuilt/gaming-2160.jpg',
     components: [
       {
         category: 'cpu',
