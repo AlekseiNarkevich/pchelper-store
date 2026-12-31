@@ -1,21 +1,24 @@
 {
   "name": "pchelper-store-backend",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "PCHelper — backend интернет-магазина комплектующих (ЛР7)",
+  "description": "PCHelper — REST API интернет-магазина комплектующих",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test": "node --test tests/health.test.js tests/catalog.test.js tests/auth.test.js tests/commerce.test.js",
+    "test": "node --test tests/health.test.js tests/catalog.test.js tests/auth.test.js tests/commerce.test.js tests/builds.test.js tests/storage.test.js tests/prebuilt.test.js",
     "test:smoke": "node --test tests/smoke.test.js",
-    "test:ci": "node --test tests/health.test.js tests/catalog.test.js tests/auth.test.js tests/commerce.test.js",
-    "test:coverage": "c8 --reporter=text --reporter=lcov --check-coverage --lines 70 node --test tests/health.test.js tests/catalog.test.js tests/auth.test.js tests/commerce.test.js",
+    "test:ci": "node --test tests/health.test.js tests/catalog.test.js tests/auth.test.js tests/commerce.test.js tests/builds.test.js tests/storage.test.js tests/prebuilt.test.js",
+    "test:coverage": "c8 --reporter=text --reporter=lcov --check-coverage --lines 70 node --test tests/health.test.js tests/catalog.test.js tests/auth.test.js tests/commerce.test.js tests/builds.test.js tests/storage.test.js tests/prebuilt.test.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "images:localize": "node --env-file=.env scripts/localize-images.mjs",
+    "db:schema": "node --env-file=.env scripts/db-schema.mjs",
+    "db:backup": "node --env-file=.env scripts/db-backup.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -23,7 +26,9 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.47.10",
     "express": "^4.21.2",
-    "jsonwebtoken": "^9.0.3"
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

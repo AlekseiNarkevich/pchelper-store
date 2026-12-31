@@ -22,7 +22,7 @@ export const FIXTURE_PRODUCTS = [
     price: 255,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/intel_core_i3_12100f_1.png',
+      '/images/products/b26b064ce54a5399f882baa73121ef4a.webp',
     description: 'Настольные процессоры AMD и Intel',
     specs: [
       {
@@ -63,7 +63,7 @@ export const FIXTURE_PRODUCTS = [
     price: 1380,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/amd_ryzen_7_9800x3d_(oem)_1.png',
+      '/images/products/bb740cbfb0e4eb06ddc7c49fb10d7897.webp',
     description: 'Настольные процессоры AMD и Intel',
     specs: [
       {
@@ -104,7 +104,7 @@ export const FIXTURE_PRODUCTS = [
     price: 288,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/B450%20Pro4%20R2.0(L2).png',
+      '/images/products/3c4660988bc9ea1b4e925efeda8b4ca9.webp',
     description: 'Платы для платформ AM5 и LGA1700',
     specs: [
       {
@@ -149,7 +149,7 @@ export const FIXTURE_PRODUCTS = [
     price: 1172,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/0a8c795e58faa098d1a6f32ce18f4df8754ad401d727dc243b8d49b09ad1dd7c.jpg',
+      '/images/products/fbb57132b8e015aeda9bc7e3dd602971.webp',
     description: 'Платы для платформ AM5 и LGA1700',
     specs: [
       {
@@ -194,7 +194,7 @@ export const FIXTURE_PRODUCTS = [
     price: 529,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/team_ttced416g3200hc16fdc01_156313_1.jpg',
+      '/images/products/8b852c4e12d532030b5c6e47fad9d274.webp',
     description: 'Модули DDR4 и DDR5',
     specs: [
       {
@@ -227,7 +227,7 @@ export const FIXTURE_PRODUCTS = [
     price: 2579,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/00740617331721Med1.jpg',
+      '/images/products/4f0da416ceff32e2e8df64490354c9a8.webp',
     description: 'Модули DDR4 и DDR5',
     specs: [
       {
@@ -260,7 +260,7 @@ export const FIXTURE_PRODUCTS = [
     price: 1123,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/0facea2f2bf9bbca82e81acf55127d162582b2ccb660a0cba80049b47d31d613.jpg',
+      '/images/products/3127e5982c359e254ce95bb9cfb8206a.webp',
     description: 'Графические ускорители NVIDIA и AMD',
     specs: [
       {
@@ -297,7 +297,7 @@ export const FIXTURE_PRODUCTS = [
     price: 10764,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/c12579a8a21ec2041f3ac9de91ba52702fb8ad9bb184d5c1e8a6062b149abcb5.jpg',
+      '/images/products/0c4b5c9083e109d7f44162269f37565d.webp',
     description: 'Графические ускорители NVIDIA и AMD',
     specs: [
       {
@@ -334,7 +334,7 @@ export const FIXTURE_PRODUCTS = [
     price: 96,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/1stplayer_ps-600fk_148453_1.jpg',
+      '/images/products/aa3e88f1330fb89359c8b4bcad1dd8e0.webp',
     description: 'Блоки питания от 450 до 1000 Вт',
     specs: [
       {
@@ -379,7 +379,7 @@ export const FIXTURE_PRODUCTS = [
     price: 491,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/844ad2fbfdd03b3ba5c70bfbe08eb1114db31a9757fc291dc0377bc49d051277.jpg',
+      '/images/products/fb6619b5deeab04b923107684b62bcd8.webp',
     description: 'Блоки питания от 450 до 1000 Вт',
     specs: [
       {
@@ -428,7 +428,7 @@ export const FIXTURE_PRODUCTS = [
     price: 235,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/531e1e880acf7fac191e35a5d616bb6b920d77fa31e8929909b1d7c5985e3b58.jpg',
+      '/images/products/54f13eae17dc924637364685b6cbfb3f.webp',
     description: 'NVMe и SATA SSD',
     specs: [
       {
@@ -465,7 +465,7 @@ export const FIXTURE_PRODUCTS = [
     price: 1180,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/mars_980_storm_pd_2000x2000_011745320953.png',
+      '/images/products/5a253bda999728a1233ac696e7fb0026.webp',
     description: 'NVMe и SATA SSD',
     specs: [
       {
@@ -502,7 +502,7 @@ export const FIXTURE_PRODUCTS = [
     price: 118,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/629677689f038d47a2469b3edb5398dd75567fdeb9768d6bc6f39b9c584a7d51.jpg',
+      '/images/products/fb34bbdde57a6ff146d94da38f80489e.webp',
     description: 'Корпуса форматов ATX и mATX',
     specs: [
       {
@@ -539,7 +539,7 @@ export const FIXTURE_PRODUCTS = [
     price: 465,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/lan3-a00.jpg',
+      '/images/products/e9572b974bae33aea20c4d4b28ebf949.webp',
     description: 'Корпуса форматов ATX и mATX',
     specs: [
       {
@@ -576,7 +576,7 @@ export const FIXTURE_PRODUCTS = [
     price: 43,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/37d121955c54dc8581556f60da3e6e8d7e06c9c50d4672033ba174121f164876.jpg',
+      '/images/products/b4871c4e80a2c2ff0ec88a2d5db13848.webp',
     description: 'Воздушные кулеры и жидкостные системы',
     specs: [
       {
@@ -609,7 +609,7 @@ export const FIXTURE_PRODUCTS = [
     price: 330,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/1%20(2).jpg',
+      '/images/products/cc554430923fb5ff0737c1ae9f383089.webp',
     description: 'Воздушные кулеры и жидкостные системы',
     specs: [
       {
@@ -644,7 +644,7 @@ export const FIXTURE_PREBUILT = [
     price: 2025,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/img_rd319142_001.jpg',
+      '/images/prebuilt/office-pc.jpg',
     components: [
       {
         category: 'cpu',
@@ -696,7 +696,7 @@ export const FIXTURE_PREBUILT = [
     price: 3307,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/AirfaceRGB-01.png',
+      '/images/prebuilt/gaming-airface.png',
     components: [
       {
         category: 'cpu',
@@ -748,7 +748,7 @@ export const FIXTURE_PREBUILT = [
     price: 18916,
     currency: 'BYN',
     imageUrl:
-      'https://odlknontbixwbngsfpmc.supabase.co/storage/v1/object/public/pchelper-images/lan3-a00.jpg',
+      '/images/prebuilt/gaming-2160.jpg',
     components: [
       {
         category: 'cpu',
@@ -799,3 +799,45 @@ export const FIXTURE_PREBUILT = [
     componentCount: 9,
   },
 ];
+
+/**
+ * Идентификаторы комплектующих готовых сборок демонстрационного каталога.
+ *
+ * Нужны, чтобы готовую сборку можно было положить в корзину и оформить
+ * заказ так же, как отдельные детали: корзина хранит «категория:id».
+ * В боевом режиме эти идентификаторы приходят из Supabase.
+ */
+const PREBUILT_PRODUCT_IDS = {
+  '1stPlayer ACK Bronze 650W': 3,
+  '1stPlayer FK 600W': 1,
+  'AMD Ryzen 5 5600G': 2,
+  'AMD Ryzen 7 9800X3D': 6,
+  'ASRock B450 Pro4 R2.0': 1,
+  'ASRock B760 Pro RS/D4': 12,
+  'Arctic Liquid Freezer III Pro 360': 8,
+  'Cougar Airface RGB': 5,
+  'DeepCool PX1200G': 10,
+  'Gigabyte GeForce RTX 5060 Eagle OC 8G': 1,
+  'ID-Cooling SE-214-XT ARGB': 1,
+  'Intel Core i5-12400F': 10,
+  'Kingston FURY Beast 2x32GB DDR5 6000MHz': 10,
+  'Kingston FURY Beast Black 2x8GB DDR4 3200MHz': 1,
+  'Kingston NV3 1TB': 1,
+  'Lian Li Lancool III': 7,
+  'MSI MAG X870E Tomahawk WiFi': 11,
+  'Netac Shadow S 2x8GB DDR4 3200MHz': 2,
+  'Palit GeForce RTX 5090 GameRock OC': 6,
+  'Patriot Burst Elite 480GB': 9,
+  'Samsung 9100 Pro 2TB': 8,
+  'Seagate Barracuda 6TB HDD': 17,
+  'WD Blue 1TB HDD': 13,
+  'XASTRA A407 4ARGB': 4,
+};
+
+for (const build of FIXTURE_PREBUILT) {
+  for (const component of build.components) {
+    component.productId = PREBUILT_PRODUCT_IDS[component.name];
+    const product = FIXTURE_PRODUCTS.find((item) => item.name === component.name);
+    if (product) component.imageUrl = product.imageUrl;
+  }
+}

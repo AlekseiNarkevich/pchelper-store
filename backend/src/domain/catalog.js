@@ -259,10 +259,14 @@ export function mapRowToProduct(categoryId, row) {
     categoryName: category.name,
     name: row['название'] || 'Без названия',
     price: Number(row['цена'] ?? 0),
+    stock: Number(row['количество'] ?? row.stock ?? 5),
     currency: 'BYN',
     imageUrl: row['фото_url'] || null,
     description: category.description,
     specs: builder(row),
+    // Исходная строка таблицы нужна конфигуратору: правила совместимости
+    // сравнивают сокеты, TDP и габариты, а не подписи характеристик.
+    data: { ...row },
   };
 }
 

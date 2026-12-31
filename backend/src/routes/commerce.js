@@ -8,18 +8,32 @@
  *   POST   /api/v1/cart/clear
  *   GET    /api/v1/orders
  *   POST   /api/v1/orders
+ *   GET    /api/v1/orders/:id/items
+ *   POST   /api/v1/orders/:id/repeat
+ *   POST   /api/v1/orders/:id/complete
+ *   POST   /api/v1/orders/:id/refuse
  */
 import { Router } from 'express';
 
+import {
+  sendOrderConfirmation,
+  sendOrderRefusedNotice,
+  sendOrderStatusEmail,
+} from '../services/mail.service.js';
 import { requireAuth } from './auth.js';
 import { getProduct } from '../repositories/catalog.repository.js';
 import {
   addItem,
   clearCart,
+  completeOrder,
   createOrder,
   getCart,
+  listOrderHistory,
+  listOrderItems,
   listOrders,
+  refuseOrder,
   removeItem,
+  repeatOrder,
   updateItem,
 } from '../repositories/commerce.repository.js';
 
@@ -78,6 +92,7 @@ router.post(
       productId: Number(rawId),
       name: product.name,
       price: product.price,
+      stock: product.stock,
       qty: body.qty || 1,
     });
     return res.status(201).json({ items });
@@ -116,10 +131,73 @@ router.get(
   }),
 );
 
+router.get(
+  '/orders/:id/history',
+  asyncHandler(async (req, res) => {
+    res.status(200).json(await listOrderHistory(req.user.id, req.params.id));
+  }),
+);
+
+// Состав заказа нужен кнопке «Повторить заказ» в личном кабинете.
+router.get(
+  '/orders/:id/items',
+  asyncHandler(async (req, res) => {
+    res.status(200).json(await listOrderItems(req.user.id, req.params.id));
+  }),
+);
+
+router.post(
+  '/orders/:id/repeat',
+  asyncHandler(async (req, res) => {
+    res.status(200).json(await repeatOrder(req.user.id, req.params.id));
+  }),
+);
+
+router.post(
+  '/orders/:id/complete',
+  asyncHandler(async (req, res) => {
+    const order = await completeOrder(req.user.id, req.params.id);
+    // Покупатель подтвердил получение — отправляем письмо о завершении.
+    void sendOrderStatusEmail({
+      to: req.user.email,
+      order,
+      status: order.status,
+      comment: 'Получение подтверждено покупателем',
+    });
+    res.status(200).json(order);
+  }),
+);
+
+router.post(
+  '/orders/:id/refuse',
+  asyncHandler(async (req, res) => {
+    const reason = String((req.body || {}).reason || '').trim();
+    const order = await refuseOrder(req.user.id, req.params.id, reason);
+    // Покупателю — подтверждение отмены, магазину — уведомление об отказе.
+    void sendOrderStatusEmail({
+      to: req.user.email,
+      order,
+      status: order.status,
+      comment: `Отказ покупателя: ${reason}`,
+    });
+    void sendOrderRefusedNotice({
+      order,
+      reason,
+      customerEmail: req.user.email,
+    });
+    res.status(200).json(order);
+  }),
+);
+
 router.post(
   '/orders',
   asyncHandler(async (req, res) => {
-    const order = await createOrder(req.user.id, req.body || {});
+    const order = await createOrder(req.user.id, {
+      ...(req.body || {}),
+      email: req.user.email,
+    });
+    // Письмо не должно задерживать ответ и не отменяет заказ при ошибке.
+    void sendOrderConfirmation({ to: req.user.email, order });
     res.status(201).json(order);
   }),
 );

@@ -39,7 +39,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       # Схема применяется автоматически при ПЕРВОМ запуске: файлы из db/
       # выполняются в алфавитном порядке 01 → 02 → 03 → 04 → 05
-      - ../db:/docker-entrypoint-initdb.d:ro
+      - ./db:/docker-entrypoint-initdb.d:ro
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     networks: [pchelper-net]

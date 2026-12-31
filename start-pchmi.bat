@@ -1,4 +1,5 @@
 @echo off
+rem PCHelper (PCHMI): запуск Docker-стека, MCP-сервера и открытие веб- и мобильной версий.
 chcp 65001 >nul
 title PCHelper - запуск стека
 cd /d "%~dp0"
@@ -46,14 +47,12 @@ echo ============================================
 echo   Готово. Открываю страницы:
 echo   http://localhost:8080            - веб-приложение
 echo   http://localhost:8080/mobile.html - мобильный PWA
-echo   http://localhost:8080/web-demo.html - веб-демо
 echo   http://localhost:3001/api/v1/health - API
 echo   http://localhost:8081/mcp        - MCP
 echo ============================================
 docker compose ps
 start "" "http://localhost:8080"
 start "" "http://localhost:8080/mobile.html"
-start "" "http://localhost:8080/web-demo.html"
 echo.
 echo Нажмите любую клавишу, чтобы закрыть окно...
 pause >nul

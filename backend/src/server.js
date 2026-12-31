@@ -1,22 +1,48 @@
 /**
- * PCHelper (ЛР4) — точка входа backend-сервиса.
+ * PCHelper — точка входа backend-сервиса.
  *
- * Единственная задача этого файла — поднять HTTP-сервер на порту,
- * заданном переменной окружения PORT (по умолчанию 3001).
- * Вся конфигурация приложения вынесена в app.js, чтобы её можно было
- * использовать в тестах без открытия порта.
+ * Подхватывает .env рядом с backend/ (если файл есть), не перетирая
+ * переменные, которые уже заданы окружением (Docker/Render).
  */
 
-import { createApp } from './app.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const CURRENT_DIR = dirname(fileURLToPath(import.meta.url));
+// .env может лежать в backend/.env (локальный запуск из backend) или
+// в корне репозитория (PCHMI): проверяем оба варианта.
+const ENV_FILES = [
+  resolve(CURRENT_DIR, '../.env'),
+  resolve(CURRENT_DIR, '../../.env'),
+].filter((file) => existsSync(file));
+
+for (const envFile of ENV_FILES) {
+  for (const rawLine of readFileSync(envFile, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const index = line.indexOf('=');
+    if (index < 1) continue;
+    const key = line.slice(0, index).trim();
+    const value = line
+      .slice(index + 1)
+      .trim()
+      .replace(/^"(.*)"$/, '$1');
+    if (process.env[key] === undefined) process.env[key] = value;
+  }
+}
+
+const { createApp } = await import('./app.js');
 
 const PORT = Number(process.env.PORT || 3001);
 const app = createApp();
 
-// process.env.NODE_ENV передаётся docker-compose через docker-compose.yml
 app.listen(PORT, '0.0.0.0', () => {
-  // Сообщение в stdout нужно для скриншота из раздела 6.5.4 отчёта
   console.log(`[pchelper-api] Сервер запущен: http://0.0.0.0:${PORT}`);
   console.log(`[pchelper-api] Режим: ${process.env.NODE_ENV || 'development'}`);
+  console.log(
+    `[pchelper-api] База: ${process.env.SUPABASE_URL ? 'Supabase подключён' : 'демо-режим без Supabase'}`,
+  );
   console.log(`[pchelper-api] Проверка:  http://localhost:${PORT}/api/v1/health`);
   console.log(`[pchelper-api] Hello:     http://localhost:${PORT}/api/v1/hello`);
 });
