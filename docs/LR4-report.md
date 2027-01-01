@@ -76,7 +76,7 @@ java -jar plantuml.jar -tpng -o png diagrams/plantuml/*.puml
 
 ```
 ЛР4/
-├── LAb4.md                       ← этот отчёт
+├── docs/LR4-report.md            ← этот отчёт
 ├── diagrams/plantuml/            ← 14 исходников PlantUML + 14 готовых PNG
 │   ├── png/                           ← готовые изображения всех диаграмм
 │   ├── 01-requirements-model.puml     задание 1 — модель требований
