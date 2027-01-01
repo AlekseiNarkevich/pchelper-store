@@ -15,8 +15,8 @@ import { fetchTable, isDatabaseConnected } from '../services/supabase.service.js
 /**
  * Локальные картинки готовых сборок (PCHMI).
  *
- * В Supabase у сборок остались ссылки на Storage, общие с курсовой работой.
- * Чтобы приложение не зависело от внешнего egress, подменяем их на файлы
+ * В Supabase у сборок остались ссылки на Storage.
+ * Чтобы приложение не зависело от внешнего egress, подменяем ссылки на файлы
  * из frontend/public/images/prebuilt по имени исходного файла.
  */
 const LOCAL_PREBUILT_IMAGES = {
