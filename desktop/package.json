@@ -1,0 +1,86 @@
+{
+  "name": "pchelper-pchmi-desktop",
+  "productName": "PCHelper PCHMI",
+  "version": "1.1.0",
+  "private": true,
+  "description": "PCHelper (PCHMI) - desktop-приложение: веб-версия и мобильный PWA в одном EXE",
+  "author": "Алексей Наркевич",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "generate:icon": "node -e \"const mod=require('png-to-ico');const pngToIco=mod.default||mod;const fs=require('fs');(async()=>{const buf=await pngToIco('logo.png');fs.writeFileSync('icon.ico',buf);})();\"",
+    "prebuild:win": "npm run generate:icon",
+    "build:win": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^24.13.3",
+    "png-to-ico": "^3.0.1"
+  },
+  "build": {
+    "appId": "com.pchelper.pchmi",
+    "productName": "PCHelper PCHMI",
+    "artifactName": "PCHelper-PCHMI-Portable-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "splash-icon.png",
+      "logo.png",
+      "icon.ico",
+      "launcher.html",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!tests/**",
+          "!coverage/**",
+          "!*.log"
+        ]
+      },
+      {
+        "from": "../frontend/dist",
+        "to": "frontend/dist",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "artifactName": "PCHelper-PCHMI-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PCHelper (PCHMI)",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico",
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "PCHelper-PCHMI-Portable-${version}-${arch}.${ext}",
+      "splashImage": "splash.bmp"
+    }
+  }
+}
