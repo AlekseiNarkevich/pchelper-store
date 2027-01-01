@@ -11,7 +11,7 @@ import App from './App.jsx';
 import './styles/app.css';
 import './styles/shop.css';
 import './styles/a11y.css';
-import './styles/coursework.css';
+import './styles/pchmi-blocks.css';
 // Фирменная тема PCHMI подключается последней и переопределяет визуал.
 import './styles/pchmi.css';
 
