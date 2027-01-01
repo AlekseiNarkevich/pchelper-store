@@ -28,6 +28,7 @@ REST API `/api/v1` и одной базой Supabase. Дополнительно
 | База данных | Supabase (та же база, что и в курсовой работе): каталог из 96 товаров, 8 категорий, 7 готовых сборок, пользователи, корзины, заказы, отзывы; при отсутствии ключей — демо-фикстура |
 | Изображения | Локальные файлы в `frontend/public/images/products` (84 webp) и `images/prebuilt` (4 обложки); remote-ссылки Supabase на картинки подменяются локальными путями, чтобы не тратить egress |
 | MCP-сервер | Python + FastMCP: 13 инструментов, 9 ресурсов, 5 промптов |
+| Windows EXE | Electron: один EXE с выбором «Веб-версия / Мобильная версия»; Portable и Setup; мобильное окно фиксированного размера 390×844 |
 | Инфраструктура | Docker Compose, nginx, GitHub Actions, Playwright |
 | Документация | `docs/` (GitHub Pages), `wiki/` (страницы вики), отчёт и презентация ЛР9 |
 
@@ -73,6 +74,32 @@ docker compose --profile mcp up -d mcp
 Для Windows в корне лежит `start-pchmi.bat`: он копирует `.env`, поднимает
 стек, запускает MCP и открывает браузер. Остановка — `stop-pchmi.bat` или
 `docker compose down`.
+
+### Windows EXE (веб и мобильная версия в одном приложении)
+
+В `pchelper-pchmi` есть Electron-приложение `desktop/`. Оно запускает встроенный
+backend на свободном локальном порту (начиная с `3101`, чтобы не конфликтовать с
+Docker-портом `3001`) и открывает стартовый экран с выбором режима:
+
+- **Веб-версия** — окно 1400×900 (минимум 1400×900), размер можно менять;
+- **Мобильная версия** — `mobile.html` в окне фиксированного размера 390×844
+  (как на телефоне; размер окна менять нельзя, `resizable: false`).
+
+Переключение режимов — в меню **PCHelper** (`Ctrl+1` — веб, `Ctrl+2` — мобильная,
+`Ctrl+Shift+O` — выбор режима). Сборка Portable и Setup:
+
+```powershell
+.\СОБРАТЬ EXE.bat
+```
+
+Готовые файлы появятся в `release/`:
+
+- `PCHelper-PCHMI-Portable-1.1.0-x64.exe`
+- `PCHelper-PCHMI-Setup-1.1.0-x64.exe`
+
+`.env` при сборке копируется в `backend/.env` и попадает внутрь EXE (как в
+desktop-версии PCHelper): не публикуйте такой EXE с рабочими ключами Supabase.
+Без `.env` приложение запускается в демо-режиме на фикстуре.
 
 ### Запуск без Docker
 
@@ -129,6 +156,7 @@ E2E требуют запущенные backend на `:3001` и frontend на `:
 ```text
 backend/        Express API, JWT, каталог, корзина, заказы, отзывы, админка
 frontend/       React + Vite в теме PCHMI, публичные mobile.html и PWA-файлы
+desktop/        Electron-приложение: выбор «Веб / Мобильная», Portable и Setup EXE
 mcp/            MCP-сервер на Python
 db/             SQL-схема и демонстрационные данные
 tests/e2e/      Playwright, Page Object Model

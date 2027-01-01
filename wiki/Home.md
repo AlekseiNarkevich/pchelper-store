@@ -22,6 +22,7 @@
 | MCP | 13 инструментов, 9 ресурсов, 5 промптов | [MCP-сервер](MCP-сервер) |
 | Инфраструктура | Docker Compose, CI/CD, деплой | [Инфраструктура и CI/CD](Инфраструктура-и-CI-CD) |
 | Тестирование | 107 backend-тестов (node:test), Playwright E2E, HTML-отчёт | [Отчёт ЛР9](https://github.com/AlekseiNarkevich/pchelper-store/blob/pchmi/lr9-final/docs/lr9/Отчет_лр9.pdf) |
+| Windows EXE | Один Electron-EXE: стартовый экран «Веб-версия / Мобильная версия», мобильное окно 390×844 фиксированного размера, Portable и Setup, сборка `СОБРАТЬ EXE.bat` | `desktop/`, `release/` |
 | Веб-приложение | React + Vite, тема PCHMI: каталог, карточка с отзывами, сборки, корзина, checkout, заказы, профиль, конфигуратор, БП, диагностика, админка `/admin` | <http://localhost:8080> |
 | Мобильное приложение | `mobile.html` на том же API: вход/регистрация, каталог, корзина, checkout, заказы, профиль, конфигуратор, БП, диагностика, отзывы, админка, тёмная тема, offline | <http://localhost:8080/mobile.html> |
 | Изображения | локальные webp-фото товаров и обложки сборок, без egress Supabase Storage | `frontend/public/images/` |
