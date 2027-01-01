@@ -101,6 +101,22 @@ Docker-портом `3001`) и открывает стартовый экран 
 desktop-версии PCHelper): не публикуйте такой EXE с рабочими ключами Supabase.
 Без `.env` приложение запускается в демо-режиме на фикстуре.
 
+### Linux / macOS
+
+Для Linux Mint и других систем есть скрипт `start-pchmi.sh` (нужен Node.js 22+):
+он поднимает backend с `SERVE_WEB=1` на свободном порту начиная с `3101` и
+открывает веб-версию и `mobile.html` в браузере:
+
+```bash
+chmod +x start-pchmi.sh
+./start-pchmi.sh
+```
+
+Если зависимости не установлены или `frontend/dist` ещё не собран, скрипт сам
+выполнит `npm ci` и `npm run build`. Готовый архив для Linux Mint:
+`PCHMI-Ilya-Linux.tar.gz` (в корне папки `ПЧМИ`) — в нём уже есть
+`start-pchmi.sh`, `backend` с зависимостями, `frontend/dist` и `.env`.
+
 ### Запуск без Docker
 
 ```powershell

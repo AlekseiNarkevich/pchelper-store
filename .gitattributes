@@ -1,4 +1,6 @@
-# Windows batch files must use CRLF: cmd.exe reads LF-only .bat incorrectly,
-# especially with chcp 65001 and Cyrillic messages.
+# Правила окончаний строк для скриптов:
+# .bat/.cmd в Windows должны быть с CRLF (cmd.exe иначе ломает кириллицу),
+# .sh в Linux/macOS должны быть с LF (bash не понимает CRLF).
 *.bat text eol=crlf
 *.cmd text eol=crlf
+*.sh text eol=lf

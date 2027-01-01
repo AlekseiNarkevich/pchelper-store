@@ -40,7 +40,8 @@
 Администратор: `admin@pchelper.by` / `admin2026` (веб — `/admin`, мобильный — «Ещё → Админ-панель»).
 
 Инструкция по запуску на ноутбуке: [`docs/RUN.md`](https://github.com/AlekseiNarkevich/pchelper-store/blob/pchmi/lr9-final/docs/RUN.md).
-Быстрый запуск в Windows: `start-pchmi.bat` в корне репозитория.
+Быстрый запуск в Windows: `start-pchmi.bat` (Docker) или собранный `PCHelper-PCHMI-*.exe` (Portable/Setup).
+В Linux/macOS: `./start-pchmi.sh` (Node.js 22+, порт с 3101; открывает веб-версию и mobile.html в браузере).
 
 ## Команда
 

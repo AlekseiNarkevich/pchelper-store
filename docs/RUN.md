@@ -114,6 +114,23 @@ docker compose down -v
 
 ---
 
+## 2б. Linux / macOS (скрипт start-pchmi.sh)
+
+В корне проекта есть `start-pchmi.sh` (нужен Node.js 22+ и при первом запуске npm):
+
+```bash
+chmod +x start-pchmi.sh
+./start-pchmi.sh
+```
+
+Скрипт поднимает встроенный backend (`SERVE_WEB=1`) на свободном порту начиная с
+`3101` и открывает в браузере веб-версию и `mobile.html`. Для Linux Mint
+подготовлен готовый архив `PCHMI-Ilya-Linux.tar.gz` в корне папки `ПЧМИ`:
+внутри уже есть `start-pchmi.sh`, `backend` с `node_modules`, `frontend/dist` и
+`.env` (с ключами — не выкладывайте архив публично).
+
+---
+
 ## 3. Запуск без Docker
 
 Нужны три терминала.
