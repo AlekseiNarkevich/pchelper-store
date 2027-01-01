@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PCHelper (PCHMI): страница документации с перечнем лабораторных работ. -->
+<!-- PCHelper (PCHMI): страница документации с перечнем и ссылками на отчёты ЛР1–ЛР9. -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -10,34 +10,47 @@
 <body>
 <header><div class="wrap">
   <h1>Лабораторные работы</h1>
-  <p>Отчёты по лабораторным работам курса</p>
+  <p>Финальные отчёты по всем девяти лабораторным работам курса (DOCX)</p>
 </div></header>
 <nav><div class="wrap"><a href="index.html">Главная</a><a href="requirements.html">Функциональные требования</a><a href="files.html">Файлы приложения</a><a href="db.html">Схема базы данных</a><a href="api.html">API-проекта</a><a href="mcp.html">MCP-сервер</a><a href="spec.html">Доп. спецификация</a><a href="infra.html">Инфраструктура и CI/CD</a><a href="labs.html" class="on">Лабораторные работы</a><a href="presentation.html">Презентация</a></div></nav>
 <main class="wrap">
 
+<p>Отчёты лежат в папке <code>docs/reports/</code>: финальные отчёты по всем девяти работам лежат в DOCX со всеми изображениями.
+Старые рабочие заметки, черновики и промежуточные PDF перенесены в <code>docs/reports/legacy/</code>.</p>
+
 <div class="table-wrap"><table>
-<thead><tr><th>Работа</th><th>Тема</th><th>Артефакты</th></tr></thead>
+<thead><tr><th>Работа</th><th>Тема</th><th>Отчёт</th></tr></thead>
 <tbody>
-<tr><td>ЛР 1</td><td>Анализ требований</td><td>Отчёт, варианты использования</td></tr>
-<tr><td>ЛР 2</td><td>Прототипы интерфейса, макеты</td><td>Отчёт со скриншотами</td></tr>
-<tr><td>ЛР 3</td><td>Проектирование базы данных</td><td>Отчёт, ERD, SQL</td></tr>
-<tr><td>ЛР 4</td><td>Стили интеграции и проектирование API</td>
-    <td>Этот сайт, спецификация API, MCP-сервер, инфраструктура</td></tr>
-<tr><td>ЛР 5</td><td>MCP-сервер: инструменты и ресурсы</td>
-    <td>MCP-сервер, тесты, отчёт</td></tr>
-<tr><td>ЛР 6</td><td>Инфраструктура и CI/CD</td>
-    <td>Docker Compose, GitHub Actions, отчёт</td></tr>
-<tr><td>ЛР 7</td><td>Веб-клиент PCHelper</td>
-    <td>React-приложение, скриншоты, отчёт</td></tr>
-<tr><td>ЛР 8</td><td>Мобильный PWA-прототип</td>
-    <td>mobile.html, offline, темы, отчёт</td></tr>
-<tr><td>ЛР 9</td><td>Автоматизированное тестирование</td>
-    <td><a href="lr9/Отчет_лр9.pdf">Отчёт</a>,
-        <a href="lr9/Презентация_ЛР9.pdf">Презентация</a>,
-        Playwright-отчёт</td></tr>
+<tr><td>ЛР 1</td><td>Исследование предметной области, пользователей и контекста</td>
+    <td><a href="reports/LR1-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 2</td><td>Концептуальное проектирование: информационная архитектура и сценарии</td>
+    <td><a href="reports/LR2-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 3</td><td>Разработка требований и проектирование архитектуры</td>
+    <td><a href="reports/LR3-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 4</td><td>Стили интеграции программных систем и проектирование API</td>
+    <td><a href="reports/LR4-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 5</td><td>Проектирование прототипа приложения</td>
+    <td><a href="reports/LR5-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 6</td><td>Тестирование и оценка качества прототипа приложения</td>
+    <td><a href="reports/LR6-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 7</td><td>Разработка API и серверной части приложения</td>
+    <td><a href="reports/LR7-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 8</td><td>Проектирование и вёрстка мобильного и веб-приложения</td>
+    <td><a href="reports/LR8-report.docx">DOCX</a></td></tr>
+<tr><td>ЛР 9</td><td>Автоматизированное тестирование веб-клиента</td>
+    <td><a href="reports/LR9-report.docx">DOCX</a><br>
+        <a href="lr9/Презентация_ЛР9.pdf">Презентация</a> ·
+        <a href="lr9/Презентация_ЛР9.pptx">PPTX</a></td></tr>
 </tbody></table></div>
 
+<h2>Полезные материалы</h2>
+<ul>
+  <li><a href="RUN.md">Инструкция по запуску PCHMI</a></li>
+  <li><a href="reports/LR9-report.docx">Отчёт ЛР9 (финальный DOCX)</a></li>
+  <li><a href="lr9/Презентация_ЛР9.pdf">Презентация проекта (PDF)</a></li>
+</ul>
+
 </main>
-<footer>Лабораторная работа № 9 — PCHelper &middot; <a href="https://github.com/AlekseiNarkevich/pchelper-store">репозиторий</a> &middot; <a href="https://pchelper-infra.onrender.com">развёрнутый сервис</a> &middot; <a href="https://sonarcloud.io/dashboard?id=AlekseiNarkevich_pchelper-infra">SonarCloud</a></footer>
+<footer>Лабораторные работы № 1–9 — PCHelper (PCHMI) &middot; <a href="https://github.com/AlekseiNarkevich/pchelper-store">репозиторий</a></footer>
 </body>
 </html>
