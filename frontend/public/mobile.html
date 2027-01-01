@@ -30,6 +30,10 @@
         --radius: 12px;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
+      /* Скрываем ползунки прокрутки во всех блоках мобильного клиента
+         (включая окно Electron): прокрутка работает, но полосы не видны. */
+      * { scrollbar-width: none; -ms-overflow-style: none; }
+      *::-webkit-scrollbar { display: none; width: 0; height: 0; }
       /* Атрибут hidden важнее авторских display:grid/flex у форм и карточек. */
       [hidden] { display: none !important; }
       body {
