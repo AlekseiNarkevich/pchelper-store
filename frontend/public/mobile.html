@@ -177,7 +177,8 @@
       /* Чипы и фильтры */
       .chips {
         display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px;
-        scrollbar-width: none;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y; overscroll-behavior-x: contain; cursor: grab;
       }
       .chips::-webkit-scrollbar { display: none; }
       .chip {
@@ -201,8 +202,16 @@
       .hscroll {
         display: flex; gap: 10px; overflow-x: auto; padding: 2px 16px 14px;
         scroll-snap-type: x mandatory; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+        overscroll-behavior-x: contain; cursor: grab;
       }
       .hscroll::-webkit-scrollbar { display: none; }
+      /* Перетаскивание мышкой в окне Electron/на ПК: во время свайпа
+         отключаем snap и выделение, чтобы лента двигалась плавно. */
+      .hscroll.is-dragging, .chips.is-dragging, .admin-tabs.is-dragging {
+        cursor: grabbing; scroll-snap-type: none; user-select: none;
+      }
+      .hscroll img, .build-mini img, .card img { -webkit-user-drag: none; user-drag: none; }
       .card {
         display: flex; gap: 10px; background: var(--surface);
         border: 1px solid var(--border); border-radius: var(--radius); padding: 9px;
@@ -598,7 +607,11 @@
       .admin-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
       .admin-stat { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
       .admin-stat b { display: block; font-size: 20px; color: var(--primary); margin-top: 4px; }
-      .admin-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+      .admin-tabs {
+        display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+        -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+        overscroll-behavior-x: contain; cursor: grab;
+      }
       .admin-tabs .chip { white-space: nowrap; }
       .admin-item { padding: 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; background: var(--surface); }
       .admin-item .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
@@ -2997,8 +3010,81 @@ npx @modelcontextprotocol/inspector</pre>
     loadCatalog();
   });
 
+  /* ---------- Горизонтальные ленты: свайп и перетаскивание ---------- */
+
+  /**
+   * Включает горизонтальную прокрутку лент (товары, сборки, чипы, вкладки).
+   * На сенсорном экране работает нативный свайп (touch-action: pan-x pan-y),
+   * а на ПК/в Electron добавляем перетаскивание мышью: иначе мышкой ленту
+   * не сдвинуть, ведь полосы прокрутки мы скрыли.
+   */
+  function enableHorizontalDrag() {
+    let dragState = null;
+    let suppressClick = false;
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      const strip = event.target.closest('.hscroll, .chips, .admin-tabs');
+      if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+      dragState = {
+        strip,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScrollLeft: strip.scrollLeft,
+        moved: false,
+      };
+      suppressClick = false;
+    });
+
+    document.addEventListener('pointermove', (event) => {
+      if (!dragState || dragState.pointerId !== event.pointerId) return;
+      const dx = event.clientX - dragState.startX;
+      if (!dragState.moved) {
+        // Небольшой порог, чтобы обычный клик по карточке не превращался в свайп.
+        if (Math.abs(dx) < 6) return;
+        dragState.moved = true;
+        dragState.strip.classList.add('is-dragging');
+        try {
+          dragState.strip.setPointerCapture(event.pointerId);
+        } catch {
+          /* синтетические события без pointerId не захватываются */
+        }
+      }
+      dragState.strip.scrollLeft = dragState.startScrollLeft - dx;
+      event.preventDefault();
+    });
+
+    const finishDrag = (event) => {
+      if (!dragState || dragState.pointerId !== event.pointerId) return;
+      const wasMoved = dragState.moved;
+      dragState.strip.classList.remove('is-dragging');
+      dragState = null;
+      if (wasMoved) {
+        // После перетаскивания браузер может сгенерировать click — гасим его.
+        suppressClick = true;
+        setTimeout(() => {
+          suppressClick = false;
+        }, 250);
+      }
+    };
+
+    document.addEventListener('pointerup', finishDrag);
+    document.addEventListener('pointercancel', finishDrag);
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      },
+      true,
+    );
+  }
+
   /* ---------- Старт ---------- */
 
+  enableHorizontalDrag();
   bindSearch('home-search-form', 'home-search-input', 'home-suggest', goSearch);
   bindSearch('catalog-search-form', 'catalog-search-input', 'catalog-suggest', (value) => {
     state.catalog.search = value;
